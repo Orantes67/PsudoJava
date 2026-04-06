@@ -1,0 +1,117 @@
+// ==========================================
+// Programa de ejemplo en PseudoJava
+// Lenguaje en espanol con todas las estructuras
+// Autor: Hector Roman
+// Curso: Compiladores e Interpretes - Corte 3
+// ==========================================
+
+// --- Declaracion de variables ---
+Declarar x Como Entero;
+Declarar w Como Entero;
+Declarar suma Como Entero;
+Declarar resta Como Entero;
+Declarar multi Como Entero;
+Declarar promedio Como Decimal;
+Declarar mensaje Como Cadena;
+Declarar contador Como Entero;
+Declarar resultado Como Entero;
+Declarar PI Como Constante Decimal = 3.1416;
+Declarar radio Como Decimal;
+Declarar area Como Decimal;
+Declarar saludo Como Cadena;
+
+// --- Asignacion de valores ---
+Establecer x = 10;
+Establecer w = 25;
+Establecer mensaje = "Bienvenido al compilador PseudoJava";
+Establecer radio = 5.0;
+Establecer saludo = "Hola Mundo";
+
+// --- Mostrar mensajes ---
+Mostrar saludo;
+Mostrar mensaje;
+
+// --- Operaciones aritmeticas: suma, resta, multiplicacion, division ---
+Establecer suma = x + w;
+Establecer resta = x - w;
+Establecer multi = x * w;
+Establecer promedio = (x + w) / 2;
+Establecer area = PI * radio * radio;
+
+Mostrar "La suma es:";
+Mostrar suma;
+Mostrar "La resta es:";
+Mostrar resta;
+Mostrar "La multiplicacion es:";
+Mostrar multi;
+Mostrar "El promedio es:";
+Mostrar promedio;
+Mostrar "El area del circulo es:";
+Mostrar area;
+
+// --- Asignacion de resultado de expresion ---
+Declarar expr Como Entero;
+Establecer expr = (x + w) * 2 - 5;
+Mostrar "Resultado de (x+w)*2-5:";
+Mostrar expr;
+
+// --- Condicional (Verificar / EnCasoContrario) = if-else ---
+Verificar x > 5 Ejecutar
+    Mostrar "x es mayor a 5";
+    Establecer resultado = x * 2;
+    Mostrar "x * 2 =";
+    Mostrar resultado;
+EnCasoContrario
+    Mostrar "x es menor o igual a 5";
+TerminarVerificacion
+
+// --- Condicional con operadores logicos ---
+Verificar x > 0 y w > 0 Ejecutar
+    Mostrar "Ambos valores son positivos";
+TerminarVerificacion
+
+// --- Ciclo Mientras (while) ---
+Establecer contador = 1;
+Mostrar "Tabla del 5:";
+Repetir Mientras contador <= 5
+    Establecer resultado = 5 * contador;
+    Mostrar resultado;
+    Establecer contador = contador + 1;
+TerminarRepeticion
+
+// --- Ciclo Recorrer (for) ---
+Mostrar "Numeros del 1 al 5:";
+Declarar i Como Entero;
+Recorrer i = 1 AlLlegar 5
+    Mostrar i;
+TerminarRecorrido
+
+// --- Ejecutar-HastaQue (do-while) ---
+Establecer contador = 10;
+Mostrar "Cuenta regresiva:";
+Ejecutar
+    Mostrar contador;
+    Establecer contador = contador - 1;
+HastaQue contador < 1;
+
+// --- Evaluar (switch-case) ---
+Establecer x = 2;
+Mostrar "Evaluando x:";
+Evaluar x
+    Opcion 1:
+        Mostrar "x vale uno";
+    Opcion 2:
+        Mostrar "x vale dos";
+    Opcion 3:
+        Mostrar "x vale tres";
+    PorOmision:
+        Mostrar "x tiene otro valor";
+FinEvaluacion
+
+// --- Expresion compleja con resultado impreso ---
+Declarar z Como Entero;
+Establecer z = (x + w) * 3 - 10 / 2;
+Mostrar "Expresion compleja (x+w)*3-10/2:";
+Mostrar z;
+
+Mostrar "Programa finalizado correctamente";
