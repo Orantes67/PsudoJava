@@ -11,6 +11,7 @@
 // <sentencia>      ::= <declaracion>
 //                     | <asignacion>
 //                     | <mostrar>
+//                     | <leer>
 //                     | <verificacion>
 //                     | <mientras>
 //                     | <recorrer>
@@ -25,6 +26,8 @@
 // <asignacion>     ::= "Establecer" <identificador> "=" <expresion> ";"
 //
 // <mostrar>        ::= "Mostrar" <expresion> ";"
+//
+// <leer>           ::= "Leer" <identificador> ";"
 //
 // <verificacion>   ::= "Verificar" <expr_logica> "Ejecutar"
 //                         { <sentencia> }
@@ -75,6 +78,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Scanner;
 import java.util.Stack;
 
 // =====================================================================
@@ -209,8 +213,9 @@ class Lexer {
         palabrasReservadas.put("Decimal", "TIPO_DECIMAL");
         palabrasReservadas.put("Cadena", "TIPO_CADENA");
 
-        // Salida
+        // Salida / Entrada
         palabrasReservadas.put("Mostrar", "MOSTRAR");
+        palabrasReservadas.put("Leer", "LEER");
 
         // Condicional
         palabrasReservadas.put("Verificar", "VERIFICAR");
@@ -491,6 +496,9 @@ class Parser {
         if (t.tipo.equals("MOSTRAR")) {
             return parsearMostrar();
         }
+        if (t.tipo.equals("LEER")) {
+            return parsearLeer();
+        }
         if (t.tipo.equals("VERIFICAR")) {
             return parsearVerificacion();
         }
@@ -582,6 +590,20 @@ class Parser {
 
         NodoAST expr = parsearExpresion();
         nodo.agregarHijo(expr);
+
+        esperar("PUNTO_COMA");
+        return nodo;
+    }
+
+    // ── <leer> ──────────────────────────────────────────────────────
+    // Leer variable ;
+    private NodoAST parsearLeer() {
+        Token tokLeer = esperar("LEER");
+        NodoAST nodo = new NodoAST("LEER", "", tokLeer.linea);
+
+        Token tokId = esperar("ID");
+        NodoAST nodoId = new NodoAST("IDENTIFICADOR", tokId.lexema, tokId.linea);
+        nodo.agregarHijo(nodoId); // hijo 0: variable destino
 
         esperar("PUNTO_COMA");
         return nodo;
@@ -960,6 +982,22 @@ class AnalizadorSemantico {
             return;
         }
 
+        if (nodo.tipo.equals("LEER")) {
+            String nombreVar = nodo.hijos.get(0).valor;
+            if (!tablaSimbolos.containsKey(nombreVar)) {
+                errores.add(new ErrorCompilador("SEMÁNTICO",
+                    "Variable '" + nombreVar + "' no declarada", nodo.linea));
+            } else {
+                Simbolo s = tablaSimbolos.get(nombreVar);
+                if (s.esConstante) {
+                    errores.add(new ErrorCompilador("SEMÁNTICO",
+                        "No se puede leer sobre la constante '" + nombreVar + "'", nodo.linea));
+                }
+                s.inicializado = true;
+            }
+            return;
+        }
+
         if (nodo.tipo.equals("VERIFICACION")) {
             analizarVerificacion(nodo);
             return;
@@ -1198,7 +1236,9 @@ class AnalizadorSemantico {
 // =====================================================================
 //  GENERADOR DE CÓDIGO INTERMEDIO Y CÓDIGO OBJETO
 //  - Código intermedio: Cuádruplas (operador, arg1, arg2, resultado)
-//  - Código objeto: instrucciones de máquina virtual simple
+//  - Código objeto: Código de Tres Direcciones (C3D)
+//    Usa: variable = op1 [op] op2, IF cond GOTO L, GOTO L,
+//         PARAM t, CALL println, etiquetas L1: L2: etc.
 // =====================================================================
 class GeneradorCodigo {
 
@@ -1249,14 +1289,11 @@ class GeneradorCodigo {
         if (nodo == null) return;
 
         if (nodo.tipo.equals("PROGRAMA")) {
-            emitirObjeto("INICIO_PROGRAMA");
             int i = 0;
             while (i < nodo.hijos.size()) {
                 generar(nodo.hijos.get(i));
                 i++;
             }
-            emitirObjeto("FIN_PROGRAMA");
-            emitirObjeto("HALT");
             return;
         }
 
@@ -1272,6 +1309,11 @@ class GeneradorCodigo {
 
         if (nodo.tipo.equals("MOSTRAR")) {
             generarMostrar(nodo);
+            return;
+        }
+
+        if (nodo.tipo.equals("LEER")) {
+            generarLeer(nodo);
             return;
         }
 
@@ -1304,12 +1346,19 @@ class GeneradorCodigo {
     private void generarDeclaracion(NodoAST nodo) {
         String nombre = nodo.hijos.get(0).valor;
         emitirCuadrupla("DECL", nodo.valor, "", nombre);
-        emitirObjeto("  ALLOC " + nombre);
+        // C3D: declarar con valor por defecto
+        if (nodo.valor.equals("Entero")) {
+            emitirObjeto(nombre + " = 0");
+        } else if (nodo.valor.equals("Decimal")) {
+            emitirObjeto(nombre + " = 0.0");
+        } else {
+            emitirObjeto(nombre + " = \"\"");
+        }
 
         if (nodo.hijos.size() > 1) {
             String temp = generarExpresion(nodo.hijos.get(1));
             emitirCuadrupla("=", temp, "", nombre);
-            emitirObjeto("  STORE " + nombre + ", " + temp);
+            emitirObjeto(nombre + " = " + temp);
         }
     }
 
@@ -1317,117 +1366,175 @@ class GeneradorCodigo {
         String nombre = nodo.hijos.get(0).valor;
         String temp = generarExpresion(nodo.hijos.get(1));
         emitirCuadrupla("=", temp, "", nombre);
-        emitirObjeto("  STORE " + nombre + ", " + temp);
+        emitirObjeto(nombre + " = " + temp);
     }
 
     private void generarMostrar(NodoAST nodo) {
         String temp = generarExpresion(nodo.hijos.get(0));
         emitirCuadrupla("PRINT", temp, "", "");
-        emitirObjeto("  PRINT " + temp);
+        // C3D: PARAM + CALL println
+        emitirObjeto("PARAM " + temp);
+        emitirObjeto("CALL println");
     }
 
+    private void generarLeer(NodoAST nodo) {
+        String nombre = nodo.hijos.get(0).valor;
+        emitirCuadrupla("READ", "", "", nombre);
+        // C3D: CALL leer + asignar resultado
+        emitirObjeto("CALL leer");
+        emitirObjeto(nombre + " = retorno");
+    }
+
+    // ── IF-ELSE (segun plantilla C3D) ───────────────────────────────
+    // IF [cond] GOTO L1
+    // GOTO L2
+    // L1: [cuerpo if]
+    // GOTO L3
+    // L2: [cuerpo else]
+    // L3:
     private void generarVerificacion(NodoAST nodo) {
-        String etqFalso = nuevaEtiqueta();
+        String etqTrue = nuevaEtiqueta();
+        String etqFalse = nuevaEtiqueta();
         String etqFin = nuevaEtiqueta();
 
         String condTemp = generarCondicion(nodo.hijos.get(0));
-        emitirCuadrupla("IF_FALSE", condTemp, "", etqFalso);
-        emitirObjeto("  JMP_FALSE " + condTemp + ", " + etqFalso);
 
-        // Bloque verdadero
+        // IF cond GOTO L_true
+        emitirCuadrupla("IF_TRUE", condTemp, "", etqTrue);
+        emitirObjeto("IF " + condTemp + " GOTO " + etqTrue);
+
+        // GOTO L_false
+        emitirCuadrupla("GOTO", "", "", etqFalse);
+        emitirObjeto("GOTO " + etqFalse);
+
+        // L_true: bloque verdadero
+        emitirCuadrupla("LABEL", "", "", etqTrue);
+        emitirObjeto(etqTrue + ":");
         generarBloque(nodo.hijos.get(1));
 
         if (nodo.hijos.size() > 2) {
+            // GOTO L_fin (saltar el else)
             emitirCuadrupla("GOTO", "", "", etqFin);
-            emitirObjeto("  JMP " + etqFin);
+            emitirObjeto("GOTO " + etqFin);
         }
 
-        emitirCuadrupla("LABEL", "", "", etqFalso);
-        emitirObjeto(etqFalso + ":");
+        // L_false:
+        emitirCuadrupla("LABEL", "", "", etqFalse);
+        emitirObjeto(etqFalse + ":");
 
-        // Bloque falso
+        // Bloque falso (else)
         if (nodo.hijos.size() > 2) {
             generarBloque(nodo.hijos.get(2));
-        }
-
-        if (nodo.hijos.size() > 2) {
+            // L_fin:
             emitirCuadrupla("LABEL", "", "", etqFin);
             emitirObjeto(etqFin + ":");
         }
     }
 
+    // ── WHILE (segun plantilla C3D) ─────────────────────────────────
+    // L1:
+    // IF [cond NO se cumple] GOTO L2
+    // [cuerpo]
+    // GOTO L1
+    // L2:
     private void generarMientras(NodoAST nodo) {
         String etqInicio = nuevaEtiqueta();
         String etqFin = nuevaEtiqueta();
 
+        // L_inicio:
         emitirCuadrupla("LABEL", "", "", etqInicio);
         emitirObjeto(etqInicio + ":");
 
         String condTemp = generarCondicion(nodo.hijos.get(0));
-        emitirCuadrupla("IF_FALSE", condTemp, "", etqFin);
-        emitirObjeto("  JMP_FALSE " + condTemp + ", " + etqFin);
 
+        // IF cond NO se cumple GOTO L_fin
+        emitirCuadrupla("IF_FALSE", condTemp, "", etqFin);
+        emitirObjeto("IF " + condTemp + " == 0 GOTO " + etqFin);
+
+        // [cuerpo]
         generarBloque(nodo.hijos.get(1));
 
+        // GOTO L_inicio
         emitirCuadrupla("GOTO", "", "", etqInicio);
-        emitirObjeto("  JMP " + etqInicio);
+        emitirObjeto("GOTO " + etqInicio);
 
+        // L_fin:
         emitirCuadrupla("LABEL", "", "", etqFin);
         emitirObjeto(etqFin + ":");
     }
 
+    // ── FOR (segun plantilla C3D) ───────────────────────────────────
+    // i = 1
+    // L1:
+    // IF i > limite GOTO L2
+    // [cuerpo]
+    // i = i + 1
+    // GOTO L1
+    // L2:
     private void generarRecorrer(NodoAST nodo) {
         String variable = nodo.hijos.get(0).valor;
         String inicio = generarExpresion(nodo.hijos.get(1));
         String fin = generarExpresion(nodo.hijos.get(2));
 
-        // Inicializar variable
+        // i = inicio
         emitirCuadrupla("=", inicio, "", variable);
-        emitirObjeto("  STORE " + variable + ", " + inicio);
+        emitirObjeto(variable + " = " + inicio);
 
         String etqInicio = nuevaEtiqueta();
         String etqFin = nuevaEtiqueta();
 
+        // L_inicio:
         emitirCuadrupla("LABEL", "", "", etqInicio);
         emitirObjeto(etqInicio + ":");
 
-        // Condición: variable <= fin
+        // IF i > limite GOTO L_fin
         String condTemp = nuevaTemp();
-        emitirCuadrupla("<=", variable, fin, condTemp);
-        emitirObjeto("  CMP_LE " + condTemp + ", " + variable + ", " + fin);
+        emitirCuadrupla(">", variable, fin, condTemp);
+        emitirObjeto(condTemp + " = " + variable + " > " + fin);
 
-        emitirCuadrupla("IF_FALSE", condTemp, "", etqFin);
-        emitirObjeto("  JMP_FALSE " + condTemp + ", " + etqFin);
+        emitirCuadrupla("IF_TRUE", condTemp, "", etqFin);
+        emitirObjeto("IF " + condTemp + " GOTO " + etqFin);
 
+        // [cuerpo]
         generarBloque(nodo.hijos.get(3));
 
-        // Incrementar
+        // i = i + 1
         String incTemp = nuevaTemp();
         emitirCuadrupla("+", variable, "1", incTemp);
+        emitirObjeto(incTemp + " = " + variable + " + 1");
         emitirCuadrupla("=", incTemp, "", variable);
-        emitirObjeto("  ADD " + incTemp + ", " + variable + ", 1");
-        emitirObjeto("  STORE " + variable + ", " + incTemp);
+        emitirObjeto(variable + " = " + incTemp);
 
+        // GOTO L_inicio
         emitirCuadrupla("GOTO", "", "", etqInicio);
-        emitirObjeto("  JMP " + etqInicio);
+        emitirObjeto("GOTO " + etqInicio);
 
+        // L_fin:
         emitirCuadrupla("LABEL", "", "", etqFin);
         emitirObjeto(etqFin + ":");
     }
 
+    // ── DO-WHILE (segun plantilla C3D) ──────────────────────────────
+    // L1:
+    // [cuerpo]
+    // IF [cond SE cumple] GOTO L1
     private void generarEjecutarHasta(NodoAST nodo) {
         String etqInicio = nuevaEtiqueta();
 
+        // L_inicio:
         emitirCuadrupla("LABEL", "", "", etqInicio);
         emitirObjeto(etqInicio + ":");
 
+        // [cuerpo]
         generarBloque(nodo.hijos.get(0));
 
+        // condicion de salida: HastaQue cond => si NO se cumple, repetir
         String condTemp = generarCondicion(nodo.hijos.get(1));
         emitirCuadrupla("IF_FALSE", condTemp, "", etqInicio);
-        emitirObjeto("  JMP_FALSE " + condTemp + ", " + etqInicio);
+        emitirObjeto("IF " + condTemp + " == 0 GOTO " + etqInicio);
     }
 
+    // ── SWITCH (Evaluar) ────────────────────────────────────────────
     private void generarEvaluar(NodoAST nodo) {
         String variable = nodo.hijos.get(0).valor;
         String etqFin = nuevaEtiqueta();
@@ -1443,9 +1550,9 @@ class GeneradorCodigo {
                 String valorTemp = generarExpresion(hijo.hijos.get(0));
                 String cmpTemp = nuevaTemp();
                 emitirCuadrupla("==", variable, valorTemp, cmpTemp);
-                emitirObjeto("  CMP_EQ " + cmpTemp + ", " + variable + ", " + valorTemp);
+                emitirObjeto(cmpTemp + " = " + variable + " == " + valorTemp);
                 emitirCuadrupla("IF_TRUE", cmpTemp, "", etqOpcion);
-                emitirObjeto("  JMP_TRUE " + cmpTemp + ", " + etqOpcion);
+                emitirObjeto("IF " + cmpTemp + " GOTO " + etqOpcion);
             }
             i++;
         }
@@ -1457,14 +1564,14 @@ class GeneradorCodigo {
             if (nodo.hijos.get(i).tipo.equals("POR_OMISION")) {
                 etqDefecto = nuevaEtiqueta();
                 emitirCuadrupla("GOTO", "", "", etqDefecto);
-                emitirObjeto("  JMP " + etqDefecto);
+                emitirObjeto("GOTO " + etqDefecto);
             }
             i++;
         }
 
         if (etqDefecto == null) {
             emitirCuadrupla("GOTO", "", "", etqFin);
-            emitirObjeto("  JMP " + etqFin);
+            emitirObjeto("GOTO " + etqFin);
         }
 
         // Generar bloques de opciones
@@ -1478,7 +1585,7 @@ class GeneradorCodigo {
                 emitirObjeto(etq + ":");
                 generarBloque(hijo.hijos.get(1));
                 emitirCuadrupla("GOTO", "", "", etqFin);
-                emitirObjeto("  JMP " + etqFin);
+                emitirObjeto("GOTO " + etqFin);
                 idxEtq++;
             }
             if (hijo.tipo.equals("POR_OMISION")) {
@@ -1501,7 +1608,8 @@ class GeneradorCodigo {
         }
     }
 
-    // ── Generar expresiones aritméticas ─────────────────────────────
+    // ── Generar expresiones aritméticas (C3D) ───────────────────────
+    // C3D: t1 = a + b  (una operacion por linea)
     private String generarExpresion(NodoAST nodo) {
         if (nodo.tipo.equals("NUMERO") || nodo.tipo.equals("DECIMAL_LIT")) {
             return nodo.valor;
@@ -1518,36 +1626,23 @@ class GeneradorCodigo {
             String temp = nuevaTemp();
 
             emitirCuadrupla(nodo.valor, izq, der, temp);
-
-            String instrObj;
-            if (nodo.valor.equals("+"))      instrObj = "ADD";
-            else if (nodo.valor.equals("-")) instrObj = "SUB";
-            else if (nodo.valor.equals("*")) instrObj = "MUL";
-            else                              instrObj = "DIV";
-
-            emitirObjeto("  " + instrObj + " " + temp + ", " + izq + ", " + der);
+            // C3D: t1 = a + b
+            emitirObjeto(temp + " = " + izq + " " + nodo.valor + " " + der);
             return temp;
         }
         return nodo.valor;
     }
 
-    // ── Generar condiciones ─────────────────────────────────────────
+    // ── Generar condiciones (C3D) ───────────────────────────────────
+    // C3D: t1 = a > b
     private String generarCondicion(NodoAST nodo) {
         if (nodo.tipo.equals("EXPR_REL")) {
             String izq = generarExpresion(nodo.hijos.get(0));
             String der = generarExpresion(nodo.hijos.get(1));
             String temp = nuevaTemp();
             emitirCuadrupla(nodo.valor, izq, der, temp);
-
-            String instrObj;
-            if (nodo.valor.equals(">"))       instrObj = "CMP_GT";
-            else if (nodo.valor.equals("<"))  instrObj = "CMP_LT";
-            else if (nodo.valor.equals(">=")) instrObj = "CMP_GE";
-            else if (nodo.valor.equals("<=")) instrObj = "CMP_LE";
-            else if (nodo.valor.equals("==")) instrObj = "CMP_EQ";
-            else                              instrObj = "CMP_NE";
-
-            emitirObjeto("  " + instrObj + " " + temp + ", " + izq + ", " + der);
+            // C3D: t1 = a > b
+            emitirObjeto(temp + " = " + izq + " " + nodo.valor + " " + der);
             return temp;
         }
         if (nodo.tipo.equals("EXPR_LOG")) {
@@ -1556,10 +1651,10 @@ class GeneradorCodigo {
             String temp = nuevaTemp();
             if (nodo.valor.equals("y")) {
                 emitirCuadrupla("AND", izq, der, temp);
-                emitirObjeto("  AND " + temp + ", " + izq + ", " + der);
+                emitirObjeto(temp + " = " + izq + " AND " + der);
             } else {
                 emitirCuadrupla("OR", izq, der, temp);
-                emitirObjeto("  OR " + temp + ", " + izq + ", " + der);
+                emitirObjeto(temp + " = " + izq + " OR " + der);
             }
             return temp;
         }
@@ -1567,7 +1662,7 @@ class GeneradorCodigo {
             String operando = generarCondicion(nodo.hijos.get(0));
             String temp = nuevaTemp();
             emitirCuadrupla("NOT", operando, "", temp);
-            emitirObjeto("  NOT " + temp + ", " + operando);
+            emitirObjeto(temp + " = NOT " + operando);
             return temp;
         }
         return generarExpresion(nodo);
@@ -1578,7 +1673,7 @@ class GeneradorCodigo {
 //  EJECUTOR DE CUÁDRUPLAS - Máquina Virtual
 //  Ejecuta directamente las cuádruplas generadas (código intermedio)
 //  como código objeto ejecutable.
-//  Soporta: DECL, =, +, -, *, /, PRINT, comparaciones,
+//  Soporta: DECL, =, +, -, *, /, PRINT, READ, comparaciones,
 //           AND, OR, NOT, IF_FALSE, IF_TRUE, GOTO, LABEL
 // =====================================================================
 class EjecutorCuadruplas {
@@ -1586,11 +1681,13 @@ class EjecutorCuadruplas {
     private Map<String, Object> memoria;
     private List<String> salidaConsola;
     private Map<String, Integer> mapaEtiquetas;
+    private Scanner scanner;
 
     public EjecutorCuadruplas() {
         memoria = new HashMap<String, Object>();
         salidaConsola = new ArrayList<String>();
         mapaEtiquetas = new HashMap<String, Integer>();
+        scanner = new Scanner(System.in);
     }
 
     public List<String> getSalidaConsola() {
@@ -1688,6 +1785,38 @@ class EjecutorCuadruplas {
                 String salida = String.valueOf(valor);
                 salidaConsola.add(salida);
                 System.out.println("  >> " + salida);
+                pc++;
+                continue;
+            }
+
+            // ── READ: leer desde teclado ──
+            if (c.operador.equals("READ")) {
+                String nombre = c.resultado;
+                System.out.print("  << Ingrese valor para '" + nombre + "': ");
+                String entrada = scanner.nextLine().trim();
+
+                // Intentar como entero
+                try {
+                    int valorInt = Integer.parseInt(entrada);
+                    memoria.put(nombre, Integer.valueOf(valorInt));
+                    pc++;
+                    continue;
+                } catch (NumberFormatException e1) {
+                    // No es entero
+                }
+
+                // Intentar como decimal
+                try {
+                    double valorDec = Double.parseDouble(entrada);
+                    memoria.put(nombre, Double.valueOf(valorDec));
+                    pc++;
+                    continue;
+                } catch (NumberFormatException e2) {
+                    // No es decimal
+                }
+
+                // Es cadena
+                memoria.put(nombre, entrada);
                 pc++;
                 continue;
             }
@@ -2099,10 +2228,10 @@ public class proyectofinal {
             System.out.println("  " + repChar('=', 68));
             System.out.println("  Total de cuadruplas: " + cuadruplas.size());
 
-            // Imprimir código objeto
+            // Imprimir código objeto (C3D)
             System.out.println();
             System.out.println("  " + repChar('=', 68));
-            System.out.println("  CODIGO OBJETO (MAQUINA VIRTUAL)");
+            System.out.println("  CODIGO OBJETO - CODIGO DE TRES DIRECCIONES (C3D)");
             System.out.println("  " + repChar('=', 68));
 
             List<String> codigoObj = generador.getCodigoObjeto();
@@ -2121,7 +2250,7 @@ public class proyectofinal {
         }
 
         // ============================================================
-        //  FASE 5: EJECUCIÓN DEL CÓDIGO OBJETO (Máquina Virtual)
+        //  FASE 5: EJECUCIÓN DEL CÓDIGO OBJETO
         //  Se ejecutan las cuádruplas generadas en la Fase 4
         // ============================================================
         System.out.println();

@@ -31,6 +31,18 @@ Establecer saludo = "Hola Mundo";
 Mostrar saludo;
 Mostrar mensaje;
 
+// --- Lectura desde teclado (numeros y cadenas) ---
+Declarar nombre Como Cadena;
+Declarar edad Como Entero;
+Mostrar "Ingrese su nombre:";
+Leer nombre;
+Mostrar "Ingrese su edad:";
+Leer edad;
+Mostrar "Su nombre es:";
+Mostrar nombre;
+Mostrar "Su edad es:";
+Mostrar edad;
+
 // --- Operaciones aritmeticas: suma, resta, multiplicacion, division ---
 Establecer suma = x + w;
 Establecer resta = x - w;
