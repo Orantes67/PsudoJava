@@ -1,0 +1,1443 @@
+
+????????????????????????????????????????????????????????????????????????
+?                        COMPILADOR PSEUDOJAVA                         ?
+?           Lenguaje en Español - Compiladores e Interpretes           ?
+????????????????????????????????????????????????????????????????????????
+
+????????????????????????????????????????????????????????????????????????
+  CODIGO FUENTE (programa.pj):
+????????????????????????????????????????????????????????????????????????
+    1 | // ==========================================
+    2 | // Programa de ejemplo en PseudoJava
+    3 | // Lenguaje en espanol con todas las estructuras
+    4 | // Autor: Hector Roman
+    5 | // Curso: Compiladores e Interpretes - Corte 3
+    6 | // ==========================================
+    7 | 
+    8 | // --- Declaracion de variables ---
+    9 | Declarar x Como Entero;
+   10 | Declarar w Como Entero;
+   11 | Declarar suma Como Entero;
+   12 | Declarar resta Como Entero;
+   13 | Declarar multi Como Entero;
+   14 | Declarar promedio Como Decimal;
+   15 | Declarar mensaje Como Cadena;
+   16 | Declarar contador Como Entero;
+   17 | Declarar resultado Como Entero;
+   18 | Declarar PI Como Constante Decimal = 3.1416;
+   19 | Declarar radio Como Decimal;
+   20 | Declarar area Como Decimal;
+   21 | Declarar saludo Como Cadena;
+   22 | 
+   23 | // --- Asignacion de valores ---
+   24 | Establecer x = 10;
+   25 | Establecer w = 25;
+   26 | Establecer mensaje = "Bienvenido al compilador PseudoJava";
+   27 | Establecer radio = 5.0;
+   28 | Establecer saludo = "Hola Mundo";
+   29 | 
+   30 | // --- Mostrar mensajes ---
+   31 | Mostrar saludo;
+   32 | Mostrar mensaje;
+   33 | 
+   34 | // --- Lectura desde teclado (numeros y cadenas) ---
+   35 | Declarar nombre Como Cadena;
+   36 | Declarar edad Como Entero;
+   37 | Mostrar "Ingrese su nombre:";
+   38 | Leer nombre;
+   39 | Mostrar "Ingrese su edad:";
+   40 | Leer edad;
+   41 | Mostrar "Su nombre es:";
+   42 | Mostrar nombre;
+   43 | Mostrar "Su edad es:";
+   44 | Mostrar edad;
+   45 | 
+   46 | // --- Operaciones aritmeticas: suma, resta, multiplicacion, division ---
+   47 | Establecer suma = x + w;
+   48 | Establecer resta = x - w;
+   49 | Establecer multi = x * w;
+   50 | Establecer promedio = (x + w) / 2;
+   51 | Establecer area = PI * radio * radio;
+   52 | 
+   53 | Mostrar "La suma es:";
+   54 | Mostrar suma;
+   55 | Mostrar "La resta es:";
+   56 | Mostrar resta;
+   57 | Mostrar "La multiplicacion es:";
+   58 | Mostrar multi;
+   59 | Mostrar "El promedio es:";
+   60 | Mostrar promedio;
+   61 | Mostrar "El area del circulo es:";
+   62 | Mostrar area;
+   63 | 
+   64 | // --- Asignacion de resultado de expresion ---
+   65 | Declarar expr Como Entero;
+   66 | Establecer expr = (x + w) * 2 - 5;
+   67 | Mostrar "Resultado de (x+w)*2-5:";
+   68 | Mostrar expr;
+   69 | 
+   70 | // --- Condicional (Verificar / EnCasoContrario) = if-else ---
+   71 | Verificar x > 5 Ejecutar
+   72 |     Mostrar "x es mayor a 5";
+   73 |     Establecer resultado = x * 2;
+   74 |     Mostrar "x * 2 =";
+   75 |     Mostrar resultado;
+   76 | EnCasoContrario
+   77 |     Mostrar "x es menor o igual a 5";
+   78 | TerminarVerificacion
+   79 | 
+   80 | // --- Condicional con operadores logicos ---
+   81 | Verificar x > 0 y w > 0 Ejecutar
+   82 |     Mostrar "Ambos valores son positivos";
+   83 | TerminarVerificacion
+   84 | 
+   85 | // --- Ciclo Mientras (while) ---
+   86 | Establecer contador = 1;
+   87 | Mostrar "Tabla del 5:";
+   88 | Repetir Mientras contador <= 5
+   89 |     Establecer resultado = 5 * contador;
+   90 |     Mostrar resultado;
+   91 |     Establecer contador = contador + 1;
+   92 | TerminarRepeticion
+   93 | 
+   94 | // --- Ciclo Recorrer (for) ---
+   95 | Mostrar "Numeros del 1 al 5:";
+   96 | Declarar i Como Entero;
+   97 | Recorrer i = 1 AlLlegar 5
+   98 |     Mostrar i;
+   99 | TerminarRecorrido
+  100 | 
+  101 | // --- Ejecutar-HastaQue (do-while) ---
+  102 | Establecer contador = 10;
+  103 | Mostrar "Cuenta regresiva:";
+  104 | Ejecutar
+  105 |     Mostrar contador;
+  106 |     Establecer contador = contador - 1;
+  107 | HastaQue contador < 1;
+  108 | 
+  109 | // --- Evaluar (switch-case) ---
+  110 | Establecer x = 2;
+  111 | Mostrar "Evaluando x:";
+  112 | Evaluar x
+  113 |     Opcion 1:
+  114 |         Mostrar "x vale uno";
+  115 |     Opcion 2:
+  116 |         Mostrar "x vale dos";
+  117 |     Opcion 3:
+  118 |         Mostrar "x vale tres";
+  119 |     PorOmision:
+  120 |         Mostrar "x tiene otro valor";
+  121 | FinEvaluacion
+  122 | 
+  123 | // --- Expresion compleja con resultado impreso ---
+  124 | Declarar z Como Entero;
+  125 | Establecer z = (x + w) * 3 - 10 / 2;
+  126 | Mostrar "Expresion compleja (x+w)*3-10/2:";
+  127 | Mostrar z;
+  128 | 
+  129 | Mostrar "Programa finalizado correctamente";
+????????????????????????????????????????????????????????????????????????
+
+????????????????????????????????????????????????????????????????????????
+?                       FASE 1: ANALISIS LEXICO                        ?
+????????????????????????????????????????????????????????????????????????
+
+  ====================================================================
+  TOKENS ENCONTRADOS
+  ====================================================================
+  | #    | TIPO                   | LEXEMA                    | LINEA |
+  --------------------------------------------------------------------
+  | 1    | DECLARAR               | Declarar                  | 9     |
+  | 2    | ID                     | x                         | 9     |
+  | 3    | COMO                   | Como                      | 9     |
+  | 4    | TIPO_ENTERO            | Entero                    | 9     |
+  | 5    | PUNTO_COMA             | ;                         | 9     |
+  | 6    | DECLARAR               | Declarar                  | 10    |
+  | 7    | ID                     | w                         | 10    |
+  | 8    | COMO                   | Como                      | 10    |
+  | 9    | TIPO_ENTERO            | Entero                    | 10    |
+  | 10   | PUNTO_COMA             | ;                         | 10    |
+  | 11   | DECLARAR               | Declarar                  | 11    |
+  | 12   | ID                     | suma                      | 11    |
+  | 13   | COMO                   | Como                      | 11    |
+  | 14   | TIPO_ENTERO            | Entero                    | 11    |
+  | 15   | PUNTO_COMA             | ;                         | 11    |
+  | 16   | DECLARAR               | Declarar                  | 12    |
+  | 17   | ID                     | resta                     | 12    |
+  | 18   | COMO                   | Como                      | 12    |
+  | 19   | TIPO_ENTERO            | Entero                    | 12    |
+  | 20   | PUNTO_COMA             | ;                         | 12    |
+  | 21   | DECLARAR               | Declarar                  | 13    |
+  | 22   | ID                     | multi                     | 13    |
+  | 23   | COMO                   | Como                      | 13    |
+  | 24   | TIPO_ENTERO            | Entero                    | 13    |
+  | 25   | PUNTO_COMA             | ;                         | 13    |
+  | 26   | DECLARAR               | Declarar                  | 14    |
+  | 27   | ID                     | promedio                  | 14    |
+  | 28   | COMO                   | Como                      | 14    |
+  | 29   | TIPO_DECIMAL           | Decimal                   | 14    |
+  | 30   | PUNTO_COMA             | ;                         | 14    |
+  | 31   | DECLARAR               | Declarar                  | 15    |
+  | 32   | ID                     | mensaje                   | 15    |
+  | 33   | COMO                   | Como                      | 15    |
+  | 34   | TIPO_CADENA            | Cadena                    | 15    |
+  | 35   | PUNTO_COMA             | ;                         | 15    |
+  | 36   | DECLARAR               | Declarar                  | 16    |
+  | 37   | ID                     | contador                  | 16    |
+  | 38   | COMO                   | Como                      | 16    |
+  | 39   | TIPO_ENTERO            | Entero                    | 16    |
+  | 40   | PUNTO_COMA             | ;                         | 16    |
+  | 41   | DECLARAR               | Declarar                  | 17    |
+  | 42   | ID                     | resultado                 | 17    |
+  | 43   | COMO                   | Como                      | 17    |
+  | 44   | TIPO_ENTERO            | Entero                    | 17    |
+  | 45   | PUNTO_COMA             | ;                         | 17    |
+  | 46   | DECLARAR               | Declarar                  | 18    |
+  | 47   | ID                     | PI                        | 18    |
+  | 48   | COMO                   | Como                      | 18    |
+  | 49   | CONSTANTE              | Constante                 | 18    |
+  | 50   | TIPO_DECIMAL           | Decimal                   | 18    |
+  | 51   | OP_ASIGNA              | =                         | 18    |
+  | 52   | NUM_DECIMAL            | 3.1416                    | 18    |
+  | 53   | PUNTO_COMA             | ;                         | 18    |
+  | 54   | DECLARAR               | Declarar                  | 19    |
+  | 55   | ID                     | radio                     | 19    |
+  | 56   | COMO                   | Como                      | 19    |
+  | 57   | TIPO_DECIMAL           | Decimal                   | 19    |
+  | 58   | PUNTO_COMA             | ;                         | 19    |
+  | 59   | DECLARAR               | Declarar                  | 20    |
+  | 60   | ID                     | area                      | 20    |
+  | 61   | COMO                   | Como                      | 20    |
+  | 62   | TIPO_DECIMAL           | Decimal                   | 20    |
+  | 63   | PUNTO_COMA             | ;                         | 20    |
+  | 64   | DECLARAR               | Declarar                  | 21    |
+  | 65   | ID                     | saludo                    | 21    |
+  | 66   | COMO                   | Como                      | 21    |
+  | 67   | TIPO_CADENA            | Cadena                    | 21    |
+  | 68   | PUNTO_COMA             | ;                         | 21    |
+  | 69   | ESTABLECER             | Establecer                | 24    |
+  | 70   | ID                     | x                         | 24    |
+  | 71   | OP_ASIGNA              | =                         | 24    |
+  | 72   | NUM_ENTERO             | 10                        | 24    |
+  | 73   | PUNTO_COMA             | ;                         | 24    |
+  | 74   | ESTABLECER             | Establecer                | 25    |
+  | 75   | ID                     | w                         | 25    |
+  | 76   | OP_ASIGNA              | =                         | 25    |
+  | 77   | NUM_ENTERO             | 25                        | 25    |
+  | 78   | PUNTO_COMA             | ;                         | 25    |
+  | 79   | ESTABLECER             | Establecer                | 26    |
+  | 80   | ID                     | mensaje                   | 26    |
+  | 81   | OP_ASIGNA              | =                         | 26    |
+  | 82   | CADENA_LIT             | Bienvenido al compilad... | 26    |
+  | 83   | PUNTO_COMA             | ;                         | 26    |
+  | 84   | ESTABLECER             | Establecer                | 27    |
+  | 85   | ID                     | radio                     | 27    |
+  | 86   | OP_ASIGNA              | =                         | 27    |
+  | 87   | NUM_DECIMAL            | 5.0                       | 27    |
+  | 88   | PUNTO_COMA             | ;                         | 27    |
+  | 89   | ESTABLECER             | Establecer                | 28    |
+  | 90   | ID                     | saludo                    | 28    |
+  | 91   | OP_ASIGNA              | =                         | 28    |
+  | 92   | CADENA_LIT             | Hola Mundo                | 28    |
+  | 93   | PUNTO_COMA             | ;                         | 28    |
+  | 94   | MOSTRAR                | Mostrar                   | 31    |
+  | 95   | ID                     | saludo                    | 31    |
+  | 96   | PUNTO_COMA             | ;                         | 31    |
+  | 97   | MOSTRAR                | Mostrar                   | 32    |
+  | 98   | ID                     | mensaje                   | 32    |
+  | 99   | PUNTO_COMA             | ;                         | 32    |
+  | 100  | DECLARAR               | Declarar                  | 35    |
+  | 101  | ID                     | nombre                    | 35    |
+  | 102  | COMO                   | Como                      | 35    |
+  | 103  | TIPO_CADENA            | Cadena                    | 35    |
+  | 104  | PUNTO_COMA             | ;                         | 35    |
+  | 105  | DECLARAR               | Declarar                  | 36    |
+  | 106  | ID                     | edad                      | 36    |
+  | 107  | COMO                   | Como                      | 36    |
+  | 108  | TIPO_ENTERO            | Entero                    | 36    |
+  | 109  | PUNTO_COMA             | ;                         | 36    |
+  | 110  | MOSTRAR                | Mostrar                   | 37    |
+  | 111  | CADENA_LIT             | Ingrese su nombre:        | 37    |
+  | 112  | PUNTO_COMA             | ;                         | 37    |
+  | 113  | LEER                   | Leer                      | 38    |
+  | 114  | ID                     | nombre                    | 38    |
+  | 115  | PUNTO_COMA             | ;                         | 38    |
+  | 116  | MOSTRAR                | Mostrar                   | 39    |
+  | 117  | CADENA_LIT             | Ingrese su edad:          | 39    |
+  | 118  | PUNTO_COMA             | ;                         | 39    |
+  | 119  | LEER                   | Leer                      | 40    |
+  | 120  | ID                     | edad                      | 40    |
+  | 121  | PUNTO_COMA             | ;                         | 40    |
+  | 122  | MOSTRAR                | Mostrar                   | 41    |
+  | 123  | CADENA_LIT             | Su nombre es:             | 41    |
+  | 124  | PUNTO_COMA             | ;                         | 41    |
+  | 125  | MOSTRAR                | Mostrar                   | 42    |
+  | 126  | ID                     | nombre                    | 42    |
+  | 127  | PUNTO_COMA             | ;                         | 42    |
+  | 128  | MOSTRAR                | Mostrar                   | 43    |
+  | 129  | CADENA_LIT             | Su edad es:               | 43    |
+  | 130  | PUNTO_COMA             | ;                         | 43    |
+  | 131  | MOSTRAR                | Mostrar                   | 44    |
+  | 132  | ID                     | edad                      | 44    |
+  | 133  | PUNTO_COMA             | ;                         | 44    |
+  | 134  | ESTABLECER             | Establecer                | 47    |
+  | 135  | ID                     | suma                      | 47    |
+  | 136  | OP_ASIGNA              | =                         | 47    |
+  | 137  | ID                     | x                         | 47    |
+  | 138  | OP_SUMA                | +                         | 47    |
+  | 139  | ID                     | w                         | 47    |
+  | 140  | PUNTO_COMA             | ;                         | 47    |
+  | 141  | ESTABLECER             | Establecer                | 48    |
+  | 142  | ID                     | resta                     | 48    |
+  | 143  | OP_ASIGNA              | =                         | 48    |
+  | 144  | ID                     | x                         | 48    |
+  | 145  | OP_RESTA               | -                         | 48    |
+  | 146  | ID                     | w                         | 48    |
+  | 147  | PUNTO_COMA             | ;                         | 48    |
+  | 148  | ESTABLECER             | Establecer                | 49    |
+  | 149  | ID                     | multi                     | 49    |
+  | 150  | OP_ASIGNA              | =                         | 49    |
+  | 151  | ID                     | x                         | 49    |
+  | 152  | OP_MULT                | *                         | 49    |
+  | 153  | ID                     | w                         | 49    |
+  | 154  | PUNTO_COMA             | ;                         | 49    |
+  | 155  | ESTABLECER             | Establecer                | 50    |
+  | 156  | ID                     | promedio                  | 50    |
+  | 157  | OP_ASIGNA              | =                         | 50    |
+  | 158  | PAREN_IZQ              | (                         | 50    |
+  | 159  | ID                     | x                         | 50    |
+  | 160  | OP_SUMA                | +                         | 50    |
+  | 161  | ID                     | w                         | 50    |
+  | 162  | PAREN_DER              | )                         | 50    |
+  | 163  | OP_DIV                 | /                         | 50    |
+  | 164  | NUM_ENTERO             | 2                         | 50    |
+  | 165  | PUNTO_COMA             | ;                         | 50    |
+  | 166  | ESTABLECER             | Establecer                | 51    |
+  | 167  | ID                     | area                      | 51    |
+  | 168  | OP_ASIGNA              | =                         | 51    |
+  | 169  | ID                     | PI                        | 51    |
+  | 170  | OP_MULT                | *                         | 51    |
+  | 171  | ID                     | radio                     | 51    |
+  | 172  | OP_MULT                | *                         | 51    |
+  | 173  | ID                     | radio                     | 51    |
+  | 174  | PUNTO_COMA             | ;                         | 51    |
+  | 175  | MOSTRAR                | Mostrar                   | 53    |
+  | 176  | CADENA_LIT             | La suma es:               | 53    |
+  | 177  | PUNTO_COMA             | ;                         | 53    |
+  | 178  | MOSTRAR                | Mostrar                   | 54    |
+  | 179  | ID                     | suma                      | 54    |
+  | 180  | PUNTO_COMA             | ;                         | 54    |
+  | 181  | MOSTRAR                | Mostrar                   | 55    |
+  | 182  | CADENA_LIT             | La resta es:              | 55    |
+  | 183  | PUNTO_COMA             | ;                         | 55    |
+  | 184  | MOSTRAR                | Mostrar                   | 56    |
+  | 185  | ID                     | resta                     | 56    |
+  | 186  | PUNTO_COMA             | ;                         | 56    |
+  | 187  | MOSTRAR                | Mostrar                   | 57    |
+  | 188  | CADENA_LIT             | La multiplicacion es:     | 57    |
+  | 189  | PUNTO_COMA             | ;                         | 57    |
+  | 190  | MOSTRAR                | Mostrar                   | 58    |
+  | 191  | ID                     | multi                     | 58    |
+  | 192  | PUNTO_COMA             | ;                         | 58    |
+  | 193  | MOSTRAR                | Mostrar                   | 59    |
+  | 194  | CADENA_LIT             | El promedio es:           | 59    |
+  | 195  | PUNTO_COMA             | ;                         | 59    |
+  | 196  | MOSTRAR                | Mostrar                   | 60    |
+  | 197  | ID                     | promedio                  | 60    |
+  | 198  | PUNTO_COMA             | ;                         | 60    |
+  | 199  | MOSTRAR                | Mostrar                   | 61    |
+  | 200  | CADENA_LIT             | El area del circulo es:   | 61    |
+  | 201  | PUNTO_COMA             | ;                         | 61    |
+  | 202  | MOSTRAR                | Mostrar                   | 62    |
+  | 203  | ID                     | area                      | 62    |
+  | 204  | PUNTO_COMA             | ;                         | 62    |
+  | 205  | DECLARAR               | Declarar                  | 65    |
+  | 206  | ID                     | expr                      | 65    |
+  | 207  | COMO                   | Como                      | 65    |
+  | 208  | TIPO_ENTERO            | Entero                    | 65    |
+  | 209  | PUNTO_COMA             | ;                         | 65    |
+  | 210  | ESTABLECER             | Establecer                | 66    |
+  | 211  | ID                     | expr                      | 66    |
+  | 212  | OP_ASIGNA              | =                         | 66    |
+  | 213  | PAREN_IZQ              | (                         | 66    |
+  | 214  | ID                     | x                         | 66    |
+  | 215  | OP_SUMA                | +                         | 66    |
+  | 216  | ID                     | w                         | 66    |
+  | 217  | PAREN_DER              | )                         | 66    |
+  | 218  | OP_MULT                | *                         | 66    |
+  | 219  | NUM_ENTERO             | 2                         | 66    |
+  | 220  | OP_RESTA               | -                         | 66    |
+  | 221  | NUM_ENTERO             | 5                         | 66    |
+  | 222  | PUNTO_COMA             | ;                         | 66    |
+  | 223  | MOSTRAR                | Mostrar                   | 67    |
+  | 224  | CADENA_LIT             | Resultado de (x+w)*2-5:   | 67    |
+  | 225  | PUNTO_COMA             | ;                         | 67    |
+  | 226  | MOSTRAR                | Mostrar                   | 68    |
+  | 227  | ID                     | expr                      | 68    |
+  | 228  | PUNTO_COMA             | ;                         | 68    |
+  | 229  | VERIFICAR              | Verificar                 | 71    |
+  | 230  | ID                     | x                         | 71    |
+  | 231  | OP_MAYOR               | >                         | 71    |
+  | 232  | NUM_ENTERO             | 5                         | 71    |
+  | 233  | EJECUTAR               | Ejecutar                  | 71    |
+  | 234  | MOSTRAR                | Mostrar                   | 72    |
+  | 235  | CADENA_LIT             | x es mayor a 5            | 72    |
+  | 236  | PUNTO_COMA             | ;                         | 72    |
+  | 237  | ESTABLECER             | Establecer                | 73    |
+  | 238  | ID                     | resultado                 | 73    |
+  | 239  | OP_ASIGNA              | =                         | 73    |
+  | 240  | ID                     | x                         | 73    |
+  | 241  | OP_MULT                | *                         | 73    |
+  | 242  | NUM_ENTERO             | 2                         | 73    |
+  | 243  | PUNTO_COMA             | ;                         | 73    |
+  | 244  | MOSTRAR                | Mostrar                   | 74    |
+  | 245  | CADENA_LIT             | x * 2 =                   | 74    |
+  | 246  | PUNTO_COMA             | ;                         | 74    |
+  | 247  | MOSTRAR                | Mostrar                   | 75    |
+  | 248  | ID                     | resultado                 | 75    |
+  | 249  | PUNTO_COMA             | ;                         | 75    |
+  | 250  | EN_CASO_CONTRARIO      | EnCasoContrario           | 76    |
+  | 251  | MOSTRAR                | Mostrar                   | 77    |
+  | 252  | CADENA_LIT             | x es menor o igual a 5    | 77    |
+  | 253  | PUNTO_COMA             | ;                         | 77    |
+  | 254  | TERMINAR_VERIFICACION  | TerminarVerificacion      | 78    |
+  | 255  | VERIFICAR              | Verificar                 | 81    |
+  | 256  | ID                     | x                         | 81    |
+  | 257  | OP_MAYOR               | >                         | 81    |
+  | 258  | NUM_ENTERO             | 0                         | 81    |
+  | 259  | OP_Y                   | y                         | 81    |
+  | 260  | ID                     | w                         | 81    |
+  | 261  | OP_MAYOR               | >                         | 81    |
+  | 262  | NUM_ENTERO             | 0                         | 81    |
+  | 263  | EJECUTAR               | Ejecutar                  | 81    |
+  | 264  | MOSTRAR                | Mostrar                   | 82    |
+  | 265  | CADENA_LIT             | Ambos valores son posi... | 82    |
+  | 266  | PUNTO_COMA             | ;                         | 82    |
+  | 267  | TERMINAR_VERIFICACION  | TerminarVerificacion      | 83    |
+  | 268  | ESTABLECER             | Establecer                | 86    |
+  | 269  | ID                     | contador                  | 86    |
+  | 270  | OP_ASIGNA              | =                         | 86    |
+  | 271  | NUM_ENTERO             | 1                         | 86    |
+  | 272  | PUNTO_COMA             | ;                         | 86    |
+  | 273  | MOSTRAR                | Mostrar                   | 87    |
+  | 274  | CADENA_LIT             | Tabla del 5:              | 87    |
+  | 275  | PUNTO_COMA             | ;                         | 87    |
+  | 276  | REPETIR                | Repetir                   | 88    |
+  | 277  | MIENTRAS               | Mientras                  | 88    |
+  | 278  | ID                     | contador                  | 88    |
+  | 279  | OP_MENOR_IGUAL         | <=                        | 88    |
+  | 280  | NUM_ENTERO             | 5                         | 88    |
+  | 281  | ESTABLECER             | Establecer                | 89    |
+  | 282  | ID                     | resultado                 | 89    |
+  | 283  | OP_ASIGNA              | =                         | 89    |
+  | 284  | NUM_ENTERO             | 5                         | 89    |
+  | 285  | OP_MULT                | *                         | 89    |
+  | 286  | ID                     | contador                  | 89    |
+  | 287  | PUNTO_COMA             | ;                         | 89    |
+  | 288  | MOSTRAR                | Mostrar                   | 90    |
+  | 289  | ID                     | resultado                 | 90    |
+  | 290  | PUNTO_COMA             | ;                         | 90    |
+  | 291  | ESTABLECER             | Establecer                | 91    |
+  | 292  | ID                     | contador                  | 91    |
+  | 293  | OP_ASIGNA              | =                         | 91    |
+  | 294  | ID                     | contador                  | 91    |
+  | 295  | OP_SUMA                | +                         | 91    |
+  | 296  | NUM_ENTERO             | 1                         | 91    |
+  | 297  | PUNTO_COMA             | ;                         | 91    |
+  | 298  | TERMINAR_REPETICION    | TerminarRepeticion        | 92    |
+  | 299  | MOSTRAR                | Mostrar                   | 95    |
+  | 300  | CADENA_LIT             | Numeros del 1 al 5:       | 95    |
+  | 301  | PUNTO_COMA             | ;                         | 95    |
+  | 302  | DECLARAR               | Declarar                  | 96    |
+  | 303  | ID                     | i                         | 96    |
+  | 304  | COMO                   | Como                      | 96    |
+  | 305  | TIPO_ENTERO            | Entero                    | 96    |
+  | 306  | PUNTO_COMA             | ;                         | 96    |
+  | 307  | RECORRER               | Recorrer                  | 97    |
+  | 308  | ID                     | i                         | 97    |
+  | 309  | OP_ASIGNA              | =                         | 97    |
+  | 310  | NUM_ENTERO             | 1                         | 97    |
+  | 311  | AL_LLEGAR              | AlLlegar                  | 97    |
+  | 312  | NUM_ENTERO             | 5                         | 97    |
+  | 313  | MOSTRAR                | Mostrar                   | 98    |
+  | 314  | ID                     | i                         | 98    |
+  | 315  | PUNTO_COMA             | ;                         | 98    |
+  | 316  | TERMINAR_RECORRIDO     | TerminarRecorrido         | 99    |
+  | 317  | ESTABLECER             | Establecer                | 102   |
+  | 318  | ID                     | contador                  | 102   |
+  | 319  | OP_ASIGNA              | =                         | 102   |
+  | 320  | NUM_ENTERO             | 10                        | 102   |
+  | 321  | PUNTO_COMA             | ;                         | 102   |
+  | 322  | MOSTRAR                | Mostrar                   | 103   |
+  | 323  | CADENA_LIT             | Cuenta regresiva:         | 103   |
+  | 324  | PUNTO_COMA             | ;                         | 103   |
+  | 325  | EJECUTAR               | Ejecutar                  | 104   |
+  | 326  | MOSTRAR                | Mostrar                   | 105   |
+  | 327  | ID                     | contador                  | 105   |
+  | 328  | PUNTO_COMA             | ;                         | 105   |
+  | 329  | ESTABLECER             | Establecer                | 106   |
+  | 330  | ID                     | contador                  | 106   |
+  | 331  | OP_ASIGNA              | =                         | 106   |
+  | 332  | ID                     | contador                  | 106   |
+  | 333  | OP_RESTA               | -                         | 106   |
+  | 334  | NUM_ENTERO             | 1                         | 106   |
+  | 335  | PUNTO_COMA             | ;                         | 106   |
+  | 336  | HASTA_QUE              | HastaQue                  | 107   |
+  | 337  | ID                     | contador                  | 107   |
+  | 338  | OP_MENOR               | <                         | 107   |
+  | 339  | NUM_ENTERO             | 1                         | 107   |
+  | 340  | PUNTO_COMA             | ;                         | 107   |
+  | 341  | ESTABLECER             | Establecer                | 110   |
+  | 342  | ID                     | x                         | 110   |
+  | 343  | OP_ASIGNA              | =                         | 110   |
+  | 344  | NUM_ENTERO             | 2                         | 110   |
+  | 345  | PUNTO_COMA             | ;                         | 110   |
+  | 346  | MOSTRAR                | Mostrar                   | 111   |
+  | 347  | CADENA_LIT             | Evaluando x:              | 111   |
+  | 348  | PUNTO_COMA             | ;                         | 111   |
+  | 349  | EVALUAR                | Evaluar                   | 112   |
+  | 350  | ID                     | x                         | 112   |
+  | 351  | OPCION                 | Opcion                    | 113   |
+  | 352  | NUM_ENTERO             | 1                         | 113   |
+  | 353  | DOS_PUNTOS             | :                         | 113   |
+  | 354  | MOSTRAR                | Mostrar                   | 114   |
+  | 355  | CADENA_LIT             | x vale uno                | 114   |
+  | 356  | PUNTO_COMA             | ;                         | 114   |
+  | 357  | OPCION                 | Opcion                    | 115   |
+  | 358  | NUM_ENTERO             | 2                         | 115   |
+  | 359  | DOS_PUNTOS             | :                         | 115   |
+  | 360  | MOSTRAR                | Mostrar                   | 116   |
+  | 361  | CADENA_LIT             | x vale dos                | 116   |
+  | 362  | PUNTO_COMA             | ;                         | 116   |
+  | 363  | OPCION                 | Opcion                    | 117   |
+  | 364  | NUM_ENTERO             | 3                         | 117   |
+  | 365  | DOS_PUNTOS             | :                         | 117   |
+  | 366  | MOSTRAR                | Mostrar                   | 118   |
+  | 367  | CADENA_LIT             | x vale tres               | 118   |
+  | 368  | PUNTO_COMA             | ;                         | 118   |
+  | 369  | POR_OMISION            | PorOmision                | 119   |
+  | 370  | DOS_PUNTOS             | :                         | 119   |
+  | 371  | MOSTRAR                | Mostrar                   | 120   |
+  | 372  | CADENA_LIT             | x tiene otro valor        | 120   |
+  | 373  | PUNTO_COMA             | ;                         | 120   |
+  | 374  | FIN_EVALUACION         | FinEvaluacion             | 121   |
+  | 375  | DECLARAR               | Declarar                  | 124   |
+  | 376  | ID                     | z                         | 124   |
+  | 377  | COMO                   | Como                      | 124   |
+  | 378  | TIPO_ENTERO            | Entero                    | 124   |
+  | 379  | PUNTO_COMA             | ;                         | 124   |
+  | 380  | ESTABLECER             | Establecer                | 125   |
+  | 381  | ID                     | z                         | 125   |
+  | 382  | OP_ASIGNA              | =                         | 125   |
+  | 383  | PAREN_IZQ              | (                         | 125   |
+  | 384  | ID                     | x                         | 125   |
+  | 385  | OP_SUMA                | +                         | 125   |
+  | 386  | ID                     | w                         | 125   |
+  | 387  | PAREN_DER              | )                         | 125   |
+  | 388  | OP_MULT                | *                         | 125   |
+  | 389  | NUM_ENTERO             | 3                         | 125   |
+  | 390  | OP_RESTA               | -                         | 125   |
+  | 391  | NUM_ENTERO             | 10                        | 125   |
+  | 392  | OP_DIV                 | /                         | 125   |
+  | 393  | NUM_ENTERO             | 2                         | 125   |
+  | 394  | PUNTO_COMA             | ;                         | 125   |
+  | 395  | MOSTRAR                | Mostrar                   | 126   |
+  | 396  | CADENA_LIT             | Expresion compleja (x+... | 126   |
+  | 397  | PUNTO_COMA             | ;                         | 126   |
+  | 398  | MOSTRAR                | Mostrar                   | 127   |
+  | 399  | ID                     | z                         | 127   |
+  | 400  | PUNTO_COMA             | ;                         | 127   |
+  | 401  | MOSTRAR                | Mostrar                   | 129   |
+  | 402  | CADENA_LIT             | Programa finalizado co... | 129   |
+  | 403  | PUNTO_COMA             | ;                         | 129   |
+  ====================================================================
+  Total de tokens: 403
+
+  Sin errores lexicos.
+
+????????????????????????????????????????????????????????????????????????
+?                     FASE 2: ANALISIS SINTACTICO                      ?
+????????????????????????????????????????????????????????????????????????
+
+  ARBOL SINTACTICO ABSTRACTO (AST):
+  --------------------------------------------------
+  ??? PROGRAMA [programa]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [x]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [w]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [suma]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [resta]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [multi]
+      ??? DECLARACION [Decimal]
+      ?   ??? IDENTIFICADOR [promedio]
+      ??? DECLARACION [Cadena]
+      ?   ??? IDENTIFICADOR [mensaje]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [contador]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [resultado]
+      ??? DECLARACION [Decimal]
+      ?   ??? IDENTIFICADOR [PI]
+      ?   ??? DECIMAL_LIT [3.1416]
+      ??? DECLARACION [Decimal]
+      ?   ??? IDENTIFICADOR [radio]
+      ??? DECLARACION [Decimal]
+      ?   ??? IDENTIFICADOR [area]
+      ??? DECLARACION [Cadena]
+      ?   ??? IDENTIFICADOR [saludo]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [x]
+      ?   ??? NUMERO [10]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [w]
+      ?   ??? NUMERO [25]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [mensaje]
+      ?   ??? CADENA [Bienvenido al compilador PseudoJava]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [radio]
+      ?   ??? DECIMAL_LIT [5.0]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [saludo]
+      ?   ??? CADENA [Hola Mundo]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [saludo]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [mensaje]
+      ??? DECLARACION [Cadena]
+      ?   ??? IDENTIFICADOR [nombre]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [edad]
+      ??? MOSTRAR
+      ?   ??? CADENA [Ingrese su nombre:]
+      ??? LEER
+      ?   ??? IDENTIFICADOR [nombre]
+      ??? MOSTRAR
+      ?   ??? CADENA [Ingrese su edad:]
+      ??? LEER
+      ?   ??? IDENTIFICADOR [edad]
+      ??? MOSTRAR
+      ?   ??? CADENA [Su nombre es:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [nombre]
+      ??? MOSTRAR
+      ?   ??? CADENA [Su edad es:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [edad]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [suma]
+      ?   ??? EXPR_BIN [+]
+      ?       ??? IDENTIFICADOR [x]
+      ?       ??? IDENTIFICADOR [w]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [resta]
+      ?   ??? EXPR_BIN [-]
+      ?       ??? IDENTIFICADOR [x]
+      ?       ??? IDENTIFICADOR [w]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [multi]
+      ?   ??? EXPR_BIN [*]
+      ?       ??? IDENTIFICADOR [x]
+      ?       ??? IDENTIFICADOR [w]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [promedio]
+      ?   ??? EXPR_BIN [/]
+      ?       ??? EXPR_BIN [+]
+      ?       ?   ??? IDENTIFICADOR [x]
+      ?       ?   ??? IDENTIFICADOR [w]
+      ?       ??? NUMERO [2]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [area]
+      ?   ??? EXPR_BIN [*]
+      ?       ??? EXPR_BIN [*]
+      ?       ?   ??? IDENTIFICADOR [PI]
+      ?       ?   ??? IDENTIFICADOR [radio]
+      ?       ??? IDENTIFICADOR [radio]
+      ??? MOSTRAR
+      ?   ??? CADENA [La suma es:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [suma]
+      ??? MOSTRAR
+      ?   ??? CADENA [La resta es:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [resta]
+      ??? MOSTRAR
+      ?   ??? CADENA [La multiplicacion es:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [multi]
+      ??? MOSTRAR
+      ?   ??? CADENA [El promedio es:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [promedio]
+      ??? MOSTRAR
+      ?   ??? CADENA [El area del circulo es:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [area]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [expr]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [expr]
+      ?   ??? EXPR_BIN [-]
+      ?       ??? EXPR_BIN [*]
+      ?       ?   ??? EXPR_BIN [+]
+      ?       ?   ?   ??? IDENTIFICADOR [x]
+      ?       ?   ?   ??? IDENTIFICADOR [w]
+      ?       ?   ??? NUMERO [2]
+      ?       ??? NUMERO [5]
+      ??? MOSTRAR
+      ?   ??? CADENA [Resultado de (x+w)*2-5:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [expr]
+      ??? VERIFICACION
+      ?   ??? EXPR_REL [>]
+      ?   ?   ??? IDENTIFICADOR [x]
+      ?   ?   ??? NUMERO [5]
+      ?   ??? BLOQUE [verdadero]
+      ?   ?   ??? MOSTRAR
+      ?   ?   ?   ??? CADENA [x es mayor a 5]
+      ?   ?   ??? ASIGNACION
+      ?   ?   ?   ??? IDENTIFICADOR [resultado]
+      ?   ?   ?   ??? EXPR_BIN [*]
+      ?   ?   ?       ??? IDENTIFICADOR [x]
+      ?   ?   ?       ??? NUMERO [2]
+      ?   ?   ??? MOSTRAR
+      ?   ?   ?   ??? CADENA [x * 2 =]
+      ?   ?   ??? MOSTRAR
+      ?   ?       ??? IDENTIFICADOR [resultado]
+      ?   ??? BLOQUE [falso]
+      ?       ??? MOSTRAR
+      ?           ??? CADENA [x es menor o igual a 5]
+      ??? VERIFICACION
+      ?   ??? EXPR_LOG [y]
+      ?   ?   ??? EXPR_REL [>]
+      ?   ?   ?   ??? IDENTIFICADOR [x]
+      ?   ?   ?   ??? NUMERO [0]
+      ?   ?   ??? EXPR_REL [>]
+      ?   ?       ??? IDENTIFICADOR [w]
+      ?   ?       ??? NUMERO [0]
+      ?   ??? BLOQUE [verdadero]
+      ?       ??? MOSTRAR
+      ?           ??? CADENA [Ambos valores son positivos]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [contador]
+      ?   ??? NUMERO [1]
+      ??? MOSTRAR
+      ?   ??? CADENA [Tabla del 5:]
+      ??? MIENTRAS
+      ?   ??? EXPR_REL [<=]
+      ?   ?   ??? IDENTIFICADOR [contador]
+      ?   ?   ??? NUMERO [5]
+      ?   ??? BLOQUE [cuerpo]
+      ?       ??? ASIGNACION
+      ?       ?   ??? IDENTIFICADOR [resultado]
+      ?       ?   ??? EXPR_BIN [*]
+      ?       ?       ??? NUMERO [5]
+      ?       ?       ??? IDENTIFICADOR [contador]
+      ?       ??? MOSTRAR
+      ?       ?   ??? IDENTIFICADOR [resultado]
+      ?       ??? ASIGNACION
+      ?           ??? IDENTIFICADOR [contador]
+      ?           ??? EXPR_BIN [+]
+      ?               ??? IDENTIFICADOR [contador]
+      ?               ??? NUMERO [1]
+      ??? MOSTRAR
+      ?   ??? CADENA [Numeros del 1 al 5:]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [i]
+      ??? RECORRER
+      ?   ??? IDENTIFICADOR [i]
+      ?   ??? NUMERO [1]
+      ?   ??? NUMERO [5]
+      ?   ??? BLOQUE [cuerpo]
+      ?       ??? MOSTRAR
+      ?           ??? IDENTIFICADOR [i]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [contador]
+      ?   ??? NUMERO [10]
+      ??? MOSTRAR
+      ?   ??? CADENA [Cuenta regresiva:]
+      ??? EJECUTAR_HASTA
+      ?   ??? BLOQUE [cuerpo]
+      ?   ?   ??? MOSTRAR
+      ?   ?   ?   ??? IDENTIFICADOR [contador]
+      ?   ?   ??? ASIGNACION
+      ?   ?       ??? IDENTIFICADOR [contador]
+      ?   ?       ??? EXPR_BIN [-]
+      ?   ?           ??? IDENTIFICADOR [contador]
+      ?   ?           ??? NUMERO [1]
+      ?   ??? EXPR_REL [<]
+      ?       ??? IDENTIFICADOR [contador]
+      ?       ??? NUMERO [1]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [x]
+      ?   ??? NUMERO [2]
+      ??? MOSTRAR
+      ?   ??? CADENA [Evaluando x:]
+      ??? EVALUAR
+      ?   ??? IDENTIFICADOR [x]
+      ?   ??? OPCION
+      ?   ?   ??? NUMERO [1]
+      ?   ?   ??? BLOQUE [opcion]
+      ?   ?       ??? MOSTRAR
+      ?   ?           ??? CADENA [x vale uno]
+      ?   ??? OPCION
+      ?   ?   ??? NUMERO [2]
+      ?   ?   ??? BLOQUE [opcion]
+      ?   ?       ??? MOSTRAR
+      ?   ?           ??? CADENA [x vale dos]
+      ?   ??? OPCION
+      ?   ?   ??? NUMERO [3]
+      ?   ?   ??? BLOQUE [opcion]
+      ?   ?       ??? MOSTRAR
+      ?   ?           ??? CADENA [x vale tres]
+      ?   ??? POR_OMISION
+      ?       ??? BLOQUE [por_omision]
+      ?           ??? MOSTRAR
+      ?               ??? CADENA [x tiene otro valor]
+      ??? DECLARACION [Entero]
+      ?   ??? IDENTIFICADOR [z]
+      ??? ASIGNACION
+      ?   ??? IDENTIFICADOR [z]
+      ?   ??? EXPR_BIN [-]
+      ?       ??? EXPR_BIN [*]
+      ?       ?   ??? EXPR_BIN [+]
+      ?       ?   ?   ??? IDENTIFICADOR [x]
+      ?       ?   ?   ??? IDENTIFICADOR [w]
+      ?       ?   ??? NUMERO [3]
+      ?       ??? EXPR_BIN [/]
+      ?           ??? NUMERO [10]
+      ?           ??? NUMERO [2]
+      ??? MOSTRAR
+      ?   ??? CADENA [Expresion compleja (x+w)*3-10/2:]
+      ??? MOSTRAR
+      ?   ??? IDENTIFICADOR [z]
+      ??? MOSTRAR
+          ??? CADENA [Programa finalizado correctamente]
+
+  Sin errores sintacticos.
+
+????????????????????????????????????????????????????????????????????????
+?                      FASE 3: ANALISIS SEMANTICO                      ?
+????????????????????????????????????????????????????????????????????????
+
+  ====================================================================
+  TABLA DE SIMBOLOS
+  ====================================================================
+  | NOMBRE          | TIPO       | CONSTANTE  | INIC.    | DIR.     |
+  --------------------------------------------------------------------
+  | suma            | Entero     | No         | Si       | 2        |
+  | area            | Decimal    | No         | Si       | 11       |
+  | resultado       | Entero     | No         | Si       | 8        |
+  | saludo          | Cadena     | No         | Si       | 12       |
+  | promedio        | Decimal    | No         | Si       | 5        |
+  | i               | Entero     | No         | No       | 16       |
+  | nombre          | Cadena     | No         | Si       | 13       |
+  | edad            | Entero     | No         | Si       | 14       |
+  | multi           | Entero     | No         | Si       | 4        |
+  | radio           | Decimal    | No         | Si       | 10       |
+  | contador        | Entero     | No         | Si       | 7        |
+  | w               | Entero     | No         | Si       | 1        |
+  | x               | Entero     | No         | Si       | 0        |
+  | PI              | Decimal    | Si         | Si       | 9        |
+  | expr            | Entero     | No         | Si       | 15       |
+  | z               | Entero     | No         | Si       | 17       |
+  | resta           | Entero     | No         | Si       | 3        |
+  | mensaje         | Cadena     | No         | Si       | 6        |
+  ====================================================================
+  Total de simbolos: 18
+
+  Sin errores semanticos.
+
+????????????????????????????????????????????????????????????????????????
+?               FASE 4: GENERACION DE CODIGO INTERMEDIO                ?
+????????????????????????????????????????????????????????????????????????
+
+  ====================================================================
+  CODIGO INTERMEDIO ORIGINAL (CUADRUPLAS)
+  ====================================================================
+  | #    | OPERADOR     | ARG1           | ARG2           | RESULTADO    |
+  --------------------------------------------------------------------
+  | 1    | DECL         | Entero         |                | x            |
+  | 2    | DECL         | Entero         |                | w            |
+  | 3    | DECL         | Entero         |                | suma         |
+  | 4    | DECL         | Entero         |                | resta        |
+  | 5    | DECL         | Entero         |                | multi        |
+  | 6    | DECL         | Decimal        |                | promedio     |
+  | 7    | DECL         | Cadena         |                | mensaje      |
+  | 8    | DECL         | Entero         |                | contador     |
+  | 9    | DECL         | Entero         |                | resultado    |
+  | 10   | DECL         | Decimal        |                | PI           |
+  | 11   | =            | 3.1416         |                | PI           |
+  | 12   | DECL         | Decimal        |                | radio        |
+  | 13   | DECL         | Decimal        |                | area         |
+  | 14   | DECL         | Cadena         |                | saludo       |
+  | 15   | =            | 10             |                | x            |
+  | 16   | =            | 25             |                | w            |
+  | 17   | =            | "Bienvenido al compilador PseudoJava" |                | mensaje      |
+  | 18   | =            | 5.0            |                | radio        |
+  | 19   | =            | "Hola Mundo"   |                | saludo       |
+  | 20   | PRINT        | saludo         |                |              |
+  | 21   | PRINT        | mensaje        |                |              |
+  | 22   | DECL         | Cadena         |                | nombre       |
+  | 23   | DECL         | Entero         |                | edad         |
+  | 24   | PRINT        | "Ingrese su nombre:" |                |              |
+  | 25   | READ         |                |                | nombre       |
+  | 26   | PRINT        | "Ingrese su edad:" |                |              |
+  | 27   | READ         |                |                | edad         |
+  | 28   | PRINT        | "Su nombre es:" |                |              |
+  | 29   | PRINT        | nombre         |                |              |
+  | 30   | PRINT        | "Su edad es:"  |                |              |
+  | 31   | PRINT        | edad           |                |              |
+  | 32   | +            | x              | w              | t1           |
+  | 33   | =            | t1             |                | suma         |
+  | 34   | -            | x              | w              | t2           |
+  | 35   | =            | t2             |                | resta        |
+  | 36   | *            | x              | w              | t3           |
+  | 37   | =            | t3             |                | multi        |
+  | 38   | +            | x              | w              | t4           |
+  | 39   | /            | t4             | 2              | t5           |
+  | 40   | =            | t5             |                | promedio     |
+  | 41   | *            | PI             | radio          | t6           |
+  | 42   | *            | t6             | radio          | t7           |
+  | 43   | =            | t7             |                | area         |
+  | 44   | PRINT        | "La suma es:"  |                |              |
+  | 45   | PRINT        | suma           |                |              |
+  | 46   | PRINT        | "La resta es:" |                |              |
+  | 47   | PRINT        | resta          |                |              |
+  | 48   | PRINT        | "La multiplicacion es:" |                |              |
+  | 49   | PRINT        | multi          |                |              |
+  | 50   | PRINT        | "El promedio es:" |                |              |
+  | 51   | PRINT        | promedio       |                |              |
+  | 52   | PRINT        | "El area del circulo es:" |                |              |
+  | 53   | PRINT        | area           |                |              |
+  | 54   | DECL         | Entero         |                | expr         |
+  | 55   | +            | x              | w              | t8           |
+  | 56   | *            | t8             | 2              | t9           |
+  | 57   | -            | t9             | 5              | t10          |
+  | 58   | =            | t10            |                | expr         |
+  | 59   | PRINT        | "Resultado de (x+w)*2-5:" |                |              |
+  | 60   | PRINT        | expr           |                |              |
+  | 61   | >            | x              | 5              | t11          |
+  | 62   | IF_TRUE      | t11            |                | L1           |
+  | 63   | GOTO         |                |                | L2           |
+  | 64   | LABEL        |                |                | L1           |
+  | 65   | PRINT        | "x es mayor a 5" |                |              |
+  | 66   | *            | x              | 2              | t12          |
+  | 67   | =            | t12            |                | resultado    |
+  | 68   | PRINT        | "x * 2 ="      |                |              |
+  | 69   | PRINT        | resultado      |                |              |
+  | 70   | GOTO         |                |                | L3           |
+  | 71   | LABEL        |                |                | L2           |
+  | 72   | PRINT        | "x es menor o igual a 5" |                |              |
+  | 73   | LABEL        |                |                | L3           |
+  | 74   | >            | x              | 0              | t13          |
+  | 75   | >            | w              | 0              | t14          |
+  | 76   | AND          | t13            | t14            | t15          |
+  | 77   | IF_TRUE      | t15            |                | L4           |
+  | 78   | GOTO         |                |                | L5           |
+  | 79   | LABEL        |                |                | L4           |
+  | 80   | PRINT        | "Ambos valores son positivos" |                |              |
+  | 81   | LABEL        |                |                | L5           |
+  | 82   | =            | 1              |                | contador     |
+  | 83   | PRINT        | "Tabla del 5:" |                |              |
+  | 84   | LABEL        |                |                | L7           |
+  | 85   | <=           | contador       | 5              | t16          |
+  | 86   | IF_FALSE     | t16            |                | L8           |
+  | 87   | *            | 5              | contador       | t17          |
+  | 88   | =            | t17            |                | resultado    |
+  | 89   | PRINT        | resultado      |                |              |
+  | 90   | +            | contador       | 1              | t18          |
+  | 91   | =            | t18            |                | contador     |
+  | 92   | GOTO         |                |                | L7           |
+  | 93   | LABEL        |                |                | L8           |
+  | 94   | PRINT        | "Numeros del 1 al 5:" |                |              |
+  | 95   | DECL         | Entero         |                | i            |
+  | 96   | =            | 1              |                | i            |
+  | 97   | LABEL        |                |                | L9           |
+  | 98   | >            | i              | 5              | t19          |
+  | 99   | IF_TRUE      | t19            |                | L10          |
+  | 100  | PRINT        | i              |                |              |
+  | 101  | +            | i              | 1              | t20          |
+  | 102  | =            | t20            |                | i            |
+  | 103  | GOTO         |                |                | L9           |
+  | 104  | LABEL        |                |                | L10          |
+  | 105  | =            | 10             |                | contador     |
+  | 106  | PRINT        | "Cuenta regresiva:" |                |              |
+  | 107  | LABEL        |                |                | L11          |
+  | 108  | PRINT        | contador       |                |              |
+  | 109  | -            | contador       | 1              | t21          |
+  | 110  | =            | t21            |                | contador     |
+  | 111  | <            | contador       | 1              | t22          |
+  | 112  | IF_FALSE     | t22            |                | L11          |
+  | 113  | =            | 2              |                | x            |
+  | 114  | PRINT        | "Evaluando x:" |                |              |
+  | 115  | ==           | x              | 1              | t23          |
+  | 116  | IF_TRUE      | t23            |                | L13          |
+  | 117  | ==           | x              | 2              | t24          |
+  | 118  | IF_TRUE      | t24            |                | L14          |
+  | 119  | ==           | x              | 3              | t25          |
+  | 120  | IF_TRUE      | t25            |                | L15          |
+  | 121  | GOTO         |                |                | L16          |
+  | 122  | LABEL        |                |                | L13          |
+  | 123  | PRINT        | "x vale uno"   |                |              |
+  | 124  | GOTO         |                |                | L12          |
+  | 125  | LABEL        |                |                | L14          |
+  | 126  | PRINT        | "x vale dos"   |                |              |
+  | 127  | GOTO         |                |                | L12          |
+  | 128  | LABEL        |                |                | L15          |
+  | 129  | PRINT        | "x vale tres"  |                |              |
+  | 130  | GOTO         |                |                | L12          |
+  | 131  | LABEL        |                |                | L16          |
+  | 132  | PRINT        | "x tiene otro valor" |                |              |
+  | 133  | LABEL        |                |                | L12          |
+  | 134  | DECL         | Entero         |                | z            |
+  | 135  | +            | x              | w              | t26          |
+  | 136  | *            | t26            | 3              | t27          |
+  | 137  | /            | 10             | 2              | t28          |
+  | 138  | -            | t27            | t28            | t29          |
+  | 139  | =            | t29            |                | z            |
+  | 140  | PRINT        | "Expresion compleja (x+w)*3-10/2:" |                |              |
+  | 141  | PRINT        | z              |                |              |
+  | 142  | PRINT        | "Programa finalizado correctamente" |                |              |
+  ====================================================================
+  Total de cuadruplas: 142
+
+????????????????????????????????????????????????????????????????????????
+?              FASE 5: OPTIMIZACION DE CODIGO INTERMEDIO               ?
+????????????????????????????????????????????????????????????????????????
+
+  ====================================================================
+  REPORTE DE OPTIMIZACIONES APLICADAS
+  ====================================================================
+    1. [FOLDING]    (/, 10, 2, t28)  =>  (=, 5, , t28)
+    2. [PROPAGAR]   (-, t27, t28, t29)  =>  (-, t27, 5, t29)
+    3. [MUERTO]     (=, 5, , t28)  =>  ELIMINADO (resultado nunca se lee)
+  --------------------------------------------------------------------
+  Total de optimizaciones: 3
+
+  ====================================================================
+  CODIGO INTERMEDIO OPTIMIZADO (CUADRUPLAS)
+  ====================================================================
+  | #    | OPERADOR     | ARG1           | ARG2           | RESULTADO    |
+  --------------------------------------------------------------------
+  | 1    | DECL         | Entero         |                | x            |
+  | 2    | DECL         | Entero         |                | w            |
+  | 3    | DECL         | Entero         |                | suma         |
+  | 4    | DECL         | Entero         |                | resta        |
+  | 5    | DECL         | Entero         |                | multi        |
+  | 6    | DECL         | Decimal        |                | promedio     |
+  | 7    | DECL         | Cadena         |                | mensaje      |
+  | 8    | DECL         | Entero         |                | contador     |
+  | 9    | DECL         | Entero         |                | resultado    |
+  | 10   | DECL         | Decimal        |                | PI           |
+  | 11   | =            | 3.1416         |                | PI           |
+  | 12   | DECL         | Decimal        |                | radio        |
+  | 13   | DECL         | Decimal        |                | area         |
+  | 14   | DECL         | Cadena         |                | saludo       |
+  | 15   | =            | 10             |                | x            |
+  | 16   | =            | 25             |                | w            |
+  | 17   | =            | "Bienvenido al compilador PseudoJava" |                | mensaje      |
+  | 18   | =            | 5.0            |                | radio        |
+  | 19   | =            | "Hola Mundo"   |                | saludo       |
+  | 20   | PRINT        | saludo         |                |              |
+  | 21   | PRINT        | mensaje        |                |              |
+  | 22   | DECL         | Cadena         |                | nombre       |
+  | 23   | DECL         | Entero         |                | edad         |
+  | 24   | PRINT        | "Ingrese su nombre:" |                |              |
+  | 25   | READ         |                |                | nombre       |
+  | 26   | PRINT        | "Ingrese su edad:" |                |              |
+  | 27   | READ         |                |                | edad         |
+  | 28   | PRINT        | "Su nombre es:" |                |              |
+  | 29   | PRINT        | nombre         |                |              |
+  | 30   | PRINT        | "Su edad es:"  |                |              |
+  | 31   | PRINT        | edad           |                |              |
+  | 32   | +            | x              | w              | t1           |
+  | 33   | =            | t1             |                | suma         |
+  | 34   | -            | x              | w              | t2           |
+  | 35   | =            | t2             |                | resta        |
+  | 36   | *            | x              | w              | t3           |
+  | 37   | =            | t3             |                | multi        |
+  | 38   | +            | x              | w              | t4           |
+  | 39   | /            | t4             | 2              | t5           |
+  | 40   | =            | t5             |                | promedio     |
+  | 41   | *            | PI             | radio          | t6           |
+  | 42   | *            | t6             | radio          | t7           |
+  | 43   | =            | t7             |                | area         |
+  | 44   | PRINT        | "La suma es:"  |                |              |
+  | 45   | PRINT        | suma           |                |              |
+  | 46   | PRINT        | "La resta es:" |                |              |
+  | 47   | PRINT        | resta          |                |              |
+  | 48   | PRINT        | "La multiplicacion es:" |                |              |
+  | 49   | PRINT        | multi          |                |              |
+  | 50   | PRINT        | "El promedio es:" |                |              |
+  | 51   | PRINT        | promedio       |                |              |
+  | 52   | PRINT        | "El area del circulo es:" |                |              |
+  | 53   | PRINT        | area           |                |              |
+  | 54   | DECL         | Entero         |                | expr         |
+  | 55   | +            | x              | w              | t8           |
+  | 56   | *            | t8             | 2              | t9           |
+  | 57   | -            | t9             | 5              | t10          |
+  | 58   | =            | t10            |                | expr         |
+  | 59   | PRINT        | "Resultado de (x+w)*2-5:" |                |              |
+  | 60   | PRINT        | expr           |                |              |
+  | 61   | >            | x              | 5              | t11          |
+  | 62   | IF_TRUE      | t11            |                | L1           |
+  | 63   | GOTO         |                |                | L2           |
+  | 64   | LABEL        |                |                | L1           |
+  | 65   | PRINT        | "x es mayor a 5" |                |              |
+  | 66   | *            | x              | 2              | t12          |
+  | 67   | =            | t12            |                | resultado    |
+  | 68   | PRINT        | "x * 2 ="      |                |              |
+  | 69   | PRINT        | resultado      |                |              |
+  | 70   | GOTO         |                |                | L3           |
+  | 71   | LABEL        |                |                | L2           |
+  | 72   | PRINT        | "x es menor o igual a 5" |                |              |
+  | 73   | LABEL        |                |                | L3           |
+  | 74   | >            | x              | 0              | t13          |
+  | 75   | >            | w              | 0              | t14          |
+  | 76   | AND          | t13            | t14            | t15          |
+  | 77   | IF_TRUE      | t15            |                | L4           |
+  | 78   | GOTO         |                |                | L5           |
+  | 79   | LABEL        |                |                | L4           |
+  | 80   | PRINT        | "Ambos valores son positivos" |                |              |
+  | 81   | LABEL        |                |                | L5           |
+  | 82   | =            | 1              |                | contador     |
+  | 83   | PRINT        | "Tabla del 5:" |                |              |
+  | 84   | LABEL        |                |                | L7           |
+  | 85   | <=           | contador       | 5              | t16          |
+  | 86   | IF_FALSE     | t16            |                | L8           |
+  | 87   | *            | 5              | contador       | t17          |
+  | 88   | =            | t17            |                | resultado    |
+  | 89   | PRINT        | resultado      |                |              |
+  | 90   | +            | contador       | 1              | t18          |
+  | 91   | =            | t18            |                | contador     |
+  | 92   | GOTO         |                |                | L7           |
+  | 93   | LABEL        |                |                | L8           |
+  | 94   | PRINT        | "Numeros del 1 al 5:" |                |              |
+  | 95   | DECL         | Entero         |                | i            |
+  | 96   | =            | 1              |                | i            |
+  | 97   | LABEL        |                |                | L9           |
+  | 98   | >            | i              | 5              | t19          |
+  | 99   | IF_TRUE      | t19            |                | L10          |
+  | 100  | PRINT        | i              |                |              |
+  | 101  | +            | i              | 1              | t20          |
+  | 102  | =            | t20            |                | i            |
+  | 103  | GOTO         |                |                | L9           |
+  | 104  | LABEL        |                |                | L10          |
+  | 105  | =            | 10             |                | contador     |
+  | 106  | PRINT        | "Cuenta regresiva:" |                |              |
+  | 107  | LABEL        |                |                | L11          |
+  | 108  | PRINT        | contador       |                |              |
+  | 109  | -            | contador       | 1              | t21          |
+  | 110  | =            | t21            |                | contador     |
+  | 111  | <            | contador       | 1              | t22          |
+  | 112  | IF_FALSE     | t22            |                | L11          |
+  | 113  | =            | 2              |                | x            |
+  | 114  | PRINT        | "Evaluando x:" |                |              |
+  | 115  | ==           | x              | 1              | t23          |
+  | 116  | IF_TRUE      | t23            |                | L13          |
+  | 117  | ==           | x              | 2              | t24          |
+  | 118  | IF_TRUE      | t24            |                | L14          |
+  | 119  | ==           | x              | 3              | t25          |
+  | 120  | IF_TRUE      | t25            |                | L15          |
+  | 121  | GOTO         |                |                | L16          |
+  | 122  | LABEL        |                |                | L13          |
+  | 123  | PRINT        | "x vale uno"   |                |              |
+  | 124  | GOTO         |                |                | L12          |
+  | 125  | LABEL        |                |                | L14          |
+  | 126  | PRINT        | "x vale dos"   |                |              |
+  | 127  | GOTO         |                |                | L12          |
+  | 128  | LABEL        |                |                | L15          |
+  | 129  | PRINT        | "x vale tres"  |                |              |
+  | 130  | GOTO         |                |                | L12          |
+  | 131  | LABEL        |                |                | L16          |
+  | 132  | PRINT        | "x tiene otro valor" |                |              |
+  | 133  | LABEL        |                |                | L12          |
+  | 134  | DECL         | Entero         |                | z            |
+  | 135  | +            | x              | w              | t26          |
+  | 136  | *            | t26            | 3              | t27          |
+  | 137  | -            | t27            | 5              | t29          |
+  | 138  | =            | t29            |                | z            |
+  | 139  | PRINT        | "Expresion compleja (x+w)*3-10/2:" |                |              |
+  | 140  | PRINT        | z              |                |              |
+  | 141  | PRINT        | "Programa finalizado correctamente" |                |              |
+  ====================================================================
+  Total de cuadruplas: 141
+
+  ====================================================================
+  COMPARACION: ANTES vs DESPUES DE OPTIMIZAR
+  ====================================================================
+  Cuadruplas originales   : 142
+  Cuadruplas optimizadas  : 141
+  Reduccion               : 1 cuadruplas (0.7%)
+  Optimizaciones aplicadas: 3
+  ====================================================================
+
+????????????????????????????????????????????????????????????????????????
+?                 FASE 6: GENERACION DE CODIGO OBJETO                  ?
+????????????????????????????????????????????????????????????????????????
+
+  ====================================================================
+  CODIGO OBJETO - CODIGO DE TRES DIRECCIONES (C3D)
+  ====================================================================
+     1: x = 0
+     2: w = 0
+     3: suma = 0
+     4: resta = 0
+     5: multi = 0
+     6: promedio = 0.0
+     7: mensaje = ""
+     8: contador = 0
+     9: resultado = 0
+    10: PI = 0.0
+    11: PI = 3.1416
+    12: radio = 0.0
+    13: area = 0.0
+    14: saludo = ""
+    15: x = 10
+    16: w = 25
+    17: mensaje = "Bienvenido al compilador PseudoJava"
+    18: radio = 5.0
+    19: saludo = "Hola Mundo"
+    20: PARAM saludo
+    21: CALL println
+    22: PARAM mensaje
+    23: CALL println
+    24: nombre = ""
+    25: edad = 0
+    26: PARAM "Ingrese su nombre:"
+    27: CALL println
+    28: CALL leer
+    29: nombre = retorno
+    30: PARAM "Ingrese su edad:"
+    31: CALL println
+    32: CALL leer
+    33: edad = retorno
+    34: PARAM "Su nombre es:"
+    35: CALL println
+    36: PARAM nombre
+    37: CALL println
+    38: PARAM "Su edad es:"
+    39: CALL println
+    40: PARAM edad
+    41: CALL println
+    42: t1 = x + w
+    43: suma = t1
+    44: t2 = x - w
+    45: resta = t2
+    46: t3 = x * w
+    47: multi = t3
+    48: t4 = x + w
+    49: t5 = t4 / 2
+    50: promedio = t5
+    51: t6 = PI * radio
+    52: t7 = t6 * radio
+    53: area = t7
+    54: PARAM "La suma es:"
+    55: CALL println
+    56: PARAM suma
+    57: CALL println
+    58: PARAM "La resta es:"
+    59: CALL println
+    60: PARAM resta
+    61: CALL println
+    62: PARAM "La multiplicacion es:"
+    63: CALL println
+    64: PARAM multi
+    65: CALL println
+    66: PARAM "El promedio es:"
+    67: CALL println
+    68: PARAM promedio
+    69: CALL println
+    70: PARAM "El area del circulo es:"
+    71: CALL println
+    72: PARAM area
+    73: CALL println
+    74: expr = 0
+    75: t8 = x + w
+    76: t9 = t8 * 2
+    77: t10 = t9 - 5
+    78: expr = t10
+    79: PARAM "Resultado de (x+w)*2-5:"
+    80: CALL println
+    81: PARAM expr
+    82: CALL println
+    83: t11 = x > 5
+    84: IF t11 GOTO L1
+    85: GOTO L2
+    86: L1:
+    87: PARAM "x es mayor a 5"
+    88: CALL println
+    89: t12 = x * 2
+    90: resultado = t12
+    91: PARAM "x * 2 ="
+    92: CALL println
+    93: PARAM resultado
+    94: CALL println
+    95: GOTO L3
+    96: L2:
+    97: PARAM "x es menor o igual a 5"
+    98: CALL println
+    99: L3:
+   100: t13 = x > 0
+   101: t14 = w > 0
+   102: t15 = t13 AND t14
+   103: IF t15 GOTO L4
+   104: GOTO L5
+   105: L4:
+   106: PARAM "Ambos valores son positivos"
+   107: CALL println
+   108: L5:
+   109: contador = 1
+   110: PARAM "Tabla del 5:"
+   111: CALL println
+   112: L7:
+   113: t16 = contador <= 5
+   114: IF t16 == 0 GOTO L8
+   115: t17 = 5 * contador
+   116: resultado = t17
+   117: PARAM resultado
+   118: CALL println
+   119: t18 = contador + 1
+   120: contador = t18
+   121: GOTO L7
+   122: L8:
+   123: PARAM "Numeros del 1 al 5:"
+   124: CALL println
+   125: i = 0
+   126: i = 1
+   127: L9:
+   128: t19 = i > 5
+   129: IF t19 GOTO L10
+   130: PARAM i
+   131: CALL println
+   132: t20 = i + 1
+   133: i = t20
+   134: GOTO L9
+   135: L10:
+   136: contador = 10
+   137: PARAM "Cuenta regresiva:"
+   138: CALL println
+   139: L11:
+   140: PARAM contador
+   141: CALL println
+   142: t21 = contador - 1
+   143: contador = t21
+   144: t22 = contador < 1
+   145: IF t22 == 0 GOTO L11
+   146: x = 2
+   147: PARAM "Evaluando x:"
+   148: CALL println
+   149: t23 = x == 1
+   150: IF t23 GOTO L13
+   151: t24 = x == 2
+   152: IF t24 GOTO L14
+   153: t25 = x == 3
+   154: IF t25 GOTO L15
+   155: GOTO L16
+   156: L13:
+   157: PARAM "x vale uno"
+   158: CALL println
+   159: GOTO L12
+   160: L14:
+   161: PARAM "x vale dos"
+   162: CALL println
+   163: GOTO L12
+   164: L15:
+   165: PARAM "x vale tres"
+   166: CALL println
+   167: GOTO L12
+   168: L16:
+   169: PARAM "x tiene otro valor"
+   170: CALL println
+   171: L12:
+   172: z = 0
+   173: t26 = x + w
+   174: t27 = t26 * 3
+   175: t29 = t27 - 5
+   176: z = t29
+   177: PARAM "Expresion compleja (x+w)*3-10/2:"
+   178: CALL println
+   179: PARAM z
+   180: CALL println
+   181: PARAM "Programa finalizado correctamente"
+   182: CALL println
+  ====================================================================
+
+  Codigo objeto guardado en: programa.obj
+
+????????????????????????????????????????????????????????????????????????
+?                 FASE 7: EJECUCION DEL CODIGO OBJETO                  ?
+????????????????????????????????????????????????????????????????????????
+
+  Ejecutando las cuadruplas optimizadas...
+  Salida del programa:
+  ----------------------------------------
+  >> Hola Mundo
+  >> Bienvenido al compilador PseudoJava
+  >> Ingrese su nombre:
+  << Ingrese valor para 'nombre':   >> Ingrese su edad:
+  << Ingrese valor para 'edad':   >> Su nombre es:
+  >> Hector
+  >> Su edad es:
+  >> 20
+  >> La suma es:
+  >> 35
+  >> La resta es:
+  >> -15
+  >> La multiplicacion es:
+  >> 250
+  >> El promedio es:
+  >> 17.5
+  >> El area del circulo es:
+  >> 78.54
+  >> Resultado de (x+w)*2-5:
+  >> 65
+  >> x es mayor a 5
+  >> x * 2 =
+  >> 20
+  >> Ambos valores son positivos
+  >> Tabla del 5:
+  >> 5
+  >> 10
+  >> 15
+  >> 20
+  >> 25
+  >> Numeros del 1 al 5:
+  >> 1
+  >> 2
+  >> 3
+  >> 4
+  >> 5
+  >> Cuenta regresiva:
+  >> 10
+  >> 9
+  >> 8
+  >> 7
+  >> 6
+  >> 5
+  >> 4
+  >> 3
+  >> 2
+  >> 1
+  >> Evaluando x:
+  >> x vale dos
+  >> Expresion compleja (x+w)*3-10/2:
+  >> 76
+  >> Programa finalizado correctamente
+  ----------------------------------------
+  Codigo objeto ejecutado correctamente.
+
+????????????????????????????????????????????????????????????????????????
+?                          RESUMEN DE ERRORES                          ?
+????????????????????????????????????????????????????????????????????????
+
+  ? Compilacion exitosa. 0 errores encontrados.
+
+????????????????????????????????????????????????????????????????????????
+  Compilacion finalizada.
+????????????????????????????????????????????????????????????????????????

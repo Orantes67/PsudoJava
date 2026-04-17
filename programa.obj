@@ -1,0 +1,182 @@
+   1: x = 0
+   2: w = 0
+   3: suma = 0
+   4: resta = 0
+   5: multi = 0
+   6: promedio = 0.0
+   7: mensaje = ""
+   8: contador = 0
+   9: resultado = 0
+  10: PI = 0.0
+  11: PI = 3.1416
+  12: radio = 0.0
+  13: area = 0.0
+  14: saludo = ""
+  15: x = 10
+  16: w = 25
+  17: mensaje = "Bienvenido al compilador PseudoJava"
+  18: radio = 5.0
+  19: saludo = "Hola Mundo"
+  20: PARAM saludo
+  21: CALL println
+  22: PARAM mensaje
+  23: CALL println
+  24: nombre = ""
+  25: edad = 0
+  26: PARAM "Ingrese su nombre:"
+  27: CALL println
+  28: CALL leer
+  29: nombre = retorno
+  30: PARAM "Ingrese su edad:"
+  31: CALL println
+  32: CALL leer
+  33: edad = retorno
+  34: PARAM "Su nombre es:"
+  35: CALL println
+  36: PARAM nombre
+  37: CALL println
+  38: PARAM "Su edad es:"
+  39: CALL println
+  40: PARAM edad
+  41: CALL println
+  42: t1 = x + w
+  43: suma = t1
+  44: t2 = x - w
+  45: resta = t2
+  46: t3 = x * w
+  47: multi = t3
+  48: t4 = x + w
+  49: t5 = t4 / 2
+  50: promedio = t5
+  51: t6 = PI * radio
+  52: t7 = t6 * radio
+  53: area = t7
+  54: PARAM "La suma es:"
+  55: CALL println
+  56: PARAM suma
+  57: CALL println
+  58: PARAM "La resta es:"
+  59: CALL println
+  60: PARAM resta
+  61: CALL println
+  62: PARAM "La multiplicacion es:"
+  63: CALL println
+  64: PARAM multi
+  65: CALL println
+  66: PARAM "El promedio es:"
+  67: CALL println
+  68: PARAM promedio
+  69: CALL println
+  70: PARAM "El area del circulo es:"
+  71: CALL println
+  72: PARAM area
+  73: CALL println
+  74: expr = 0
+  75: t8 = x + w
+  76: t9 = t8 * 2
+  77: t10 = t9 - 5
+  78: expr = t10
+  79: PARAM "Resultado de (x+w)*2-5:"
+  80: CALL println
+  81: PARAM expr
+  82: CALL println
+  83: t11 = x > 5
+  84: IF t11 GOTO L1
+  85: GOTO L2
+  86: L1:
+  87: PARAM "x es mayor a 5"
+  88: CALL println
+  89: t12 = x * 2
+  90: resultado = t12
+  91: PARAM "x * 2 ="
+  92: CALL println
+  93: PARAM resultado
+  94: CALL println
+  95: GOTO L3
+  96: L2:
+  97: PARAM "x es menor o igual a 5"
+  98: CALL println
+  99: L3:
+ 100: t13 = x > 0
+ 101: t14 = w > 0
+ 102: t15 = t13 AND t14
+ 103: IF t15 GOTO L4
+ 104: GOTO L5
+ 105: L4:
+ 106: PARAM "Ambos valores son positivos"
+ 107: CALL println
+ 108: L5:
+ 109: contador = 1
+ 110: PARAM "Tabla del 5:"
+ 111: CALL println
+ 112: L7:
+ 113: t16 = contador <= 5
+ 114: IF t16 == 0 GOTO L8
+ 115: t17 = 5 * contador
+ 116: resultado = t17
+ 117: PARAM resultado
+ 118: CALL println
+ 119: t18 = contador + 1
+ 120: contador = t18
+ 121: GOTO L7
+ 122: L8:
+ 123: PARAM "Numeros del 1 al 5:"
+ 124: CALL println
+ 125: i = 0
+ 126: i = 1
+ 127: L9:
+ 128: t19 = i > 5
+ 129: IF t19 GOTO L10
+ 130: PARAM i
+ 131: CALL println
+ 132: t20 = i + 1
+ 133: i = t20
+ 134: GOTO L9
+ 135: L10:
+ 136: contador = 10
+ 137: PARAM "Cuenta regresiva:"
+ 138: CALL println
+ 139: L11:
+ 140: PARAM contador
+ 141: CALL println
+ 142: t21 = contador - 1
+ 143: contador = t21
+ 144: t22 = contador < 1
+ 145: IF t22 == 0 GOTO L11
+ 146: x = 2
+ 147: PARAM "Evaluando x:"
+ 148: CALL println
+ 149: t23 = x == 1
+ 150: IF t23 GOTO L13
+ 151: t24 = x == 2
+ 152: IF t24 GOTO L14
+ 153: t25 = x == 3
+ 154: IF t25 GOTO L15
+ 155: GOTO L16
+ 156: L13:
+ 157: PARAM "x vale uno"
+ 158: CALL println
+ 159: GOTO L12
+ 160: L14:
+ 161: PARAM "x vale dos"
+ 162: CALL println
+ 163: GOTO L12
+ 164: L15:
+ 165: PARAM "x vale tres"
+ 166: CALL println
+ 167: GOTO L12
+ 168: L16:
+ 169: PARAM "x tiene otro valor"
+ 170: CALL println
+ 171: L12:
+ 172: z = 0
+ 173: t26 = x + w
+ 174: t27 = t26 * 3
+ 175: t29 = t27 - 5
+ 176: z = t29
+ 177: PARAM "Expresion compleja (x+w)*3-10/2:"
+ 178: CALL println
+ 179: PARAM z
+ 180: CALL println
+ 181: PARAM "Programa finalizado correctamente"
+ 182: CALL println
